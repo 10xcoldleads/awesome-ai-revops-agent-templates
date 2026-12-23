@@ -1,0 +1,2283 @@
+{
+  "study_title": "The 2026 AI Citation & Parasite SERP Benchmark",
+  "source_attribution": "Live US Google SERP snapshot, December 2026",
+  "snapshot_dates": [
+    "2026-12-22",
+    "2026-12-23"
+  ],
+  "market": "United States (English, desktop)",
+  "totals": {
+    "total_live_serps": 38,
+    "advanced_serps_with_aio_check": 18,
+    "regular_serps": 20,
+    "depth20_serps": 23,
+    "aio_present_serps": 18,
+    "aio_presence_rate_pct": 100.0,
+    "video_pack_serps_in_advanced": 10,
+    "any_core_parasite_top10_serps": 33,
+    "any_core_parasite_top10_rate_pct": 86.8,
+    "any_core_parasite_top3_serps": 20,
+    "any_core_parasite_top3_rate_pct": 52.6,
+    "any_core_parasite_top20_serps": 23,
+    "any_core_parasite_top20_rate_pct": 100.0,
+    "any_core_parasite_in_aio_serps": 10,
+    "any_core_parasite_in_aio_rate_pct": 55.6
+  },
+  "keyword_economics": {
+    "volume_sample_n": 20,
+    "volume_median": 190.0,
+    "volume_min": 10,
+    "volume_max": 165000,
+    "cpc_sample_n": 18,
+    "cpc_median_usd": 20.45,
+    "cpc_mean_usd": 32.87,
+    "cpc_min_usd": 1.38,
+    "cpc_max_usd": 146.12,
+    "kd_sample_n": 20,
+    "kd_median": 7.0,
+    "kd_mean": 9.8,
+    "kd_min": 0,
+    "kd_max": 44
+  },
+  "host_leaderboard": [
+    {
+      "host": "youtube.com",
+      "top10_serps": 28,
+      "top10_win_rate_pct": 73.7,
+      "top10_hits": 40,
+      "top3_serps": 7,
+      "top3_win_rate_pct": 18.4,
+      "top3_hits": 7,
+      "top20_serps": 23,
+      "top20_win_rate_pct": 100.0,
+      "top20_hits": 62,
+      "aio_serps": 9,
+      "aio_cite_rate_pct": 50.0,
+      "aio_hits": 27,
+      "video_serps": 10,
+      "video_hits": 32,
+      "best_organic_rank": 1,
+      "total_appearances": 134,
+      "sample_keywords": [
+        "agentic ai workshop",
+        "ai agent templates",
+        "ai agents for small business",
+        "ai agents workshop",
+        "ai appointment setter",
+        "ai automation community"
+      ]
+    },
+    {
+      "host": "reddit.com",
+      "top10_serps": 14,
+      "top10_win_rate_pct": 36.8,
+      "top10_hits": 15,
+      "top3_serps": 9,
+      "top3_win_rate_pct": 23.7,
+      "top3_hits": 9,
+      "top20_serps": 9,
+      "top20_win_rate_pct": 39.1,
+      "top20_hits": 11,
+      "aio_serps": 3,
+      "aio_cite_rate_pct": 16.7,
+      "aio_hits": 3,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": 1,
+      "total_appearances": 21,
+      "sample_keywords": [
+        "agentic ai workshop",
+        "ai appointment setter",
+        "ai cold email agent",
+        "ai customer follow up",
+        "ai inbox management",
+        "ai reels editing"
+      ]
+    },
+    {
+      "host": "linkedin.com",
+      "top10_serps": 8,
+      "top10_win_rate_pct": 21.1,
+      "top10_hits": 8,
+      "top3_serps": 1,
+      "top3_win_rate_pct": 2.6,
+      "top3_hits": 1,
+      "top20_serps": 4,
+      "top20_win_rate_pct": 17.4,
+      "top20_hits": 4,
+      "aio_serps": 1,
+      "aio_cite_rate_pct": 5.6,
+      "aio_hits": 1,
+      "video_serps": 1,
+      "video_hits": 1,
+      "best_organic_rank": 2,
+      "total_appearances": 10,
+      "sample_keywords": [
+        "ai automation community",
+        "ai cold email agent",
+        "ai implementation roadmap",
+        "ai sales agent",
+        "ai strategy consulting",
+        "ai workshop for business owners"
+      ]
+    },
+    {
+      "host": "canva.com",
+      "top10_serps": 4,
+      "top10_win_rate_pct": 10.5,
+      "top10_hits": 6,
+      "top3_serps": 4,
+      "top3_win_rate_pct": 10.5,
+      "top3_hits": 4,
+      "top20_serps": 4,
+      "top20_win_rate_pct": 17.4,
+      "top20_hits": 6,
+      "aio_serps": 1,
+      "aio_cite_rate_pct": 5.6,
+      "aio_hits": 1,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": 1,
+      "total_appearances": 7,
+      "sample_keywords": [
+        "ai reels editing",
+        "ai video effects for reels",
+        "ai video effects pack",
+        "short form video editing templates"
+      ]
+    },
+    {
+      "host": "skool.com",
+      "top10_serps": 3,
+      "top10_win_rate_pct": 7.9,
+      "top10_hits": 16,
+      "top3_serps": 3,
+      "top3_win_rate_pct": 7.9,
+      "top3_hits": 7,
+      "top20_serps": 3,
+      "top20_win_rate_pct": 13.0,
+      "top20_hits": 24,
+      "aio_serps": 1,
+      "aio_cite_rate_pct": 5.6,
+      "aio_hits": 7,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": 1,
+      "total_appearances": 31,
+      "sample_keywords": [
+        "ai automation community",
+        "skool ai community",
+        "skool lead generation"
+      ]
+    },
+    {
+      "host": "medium.com",
+      "top10_serps": 2,
+      "top10_win_rate_pct": 5.3,
+      "top10_hits": 3,
+      "top3_serps": 2,
+      "top3_win_rate_pct": 5.3,
+      "top3_hits": 2,
+      "top20_serps": 4,
+      "top20_win_rate_pct": 17.4,
+      "top20_hits": 5,
+      "aio_serps": 2,
+      "aio_cite_rate_pct": 11.1,
+      "aio_hits": 2,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": 3,
+      "total_appearances": 7,
+      "sample_keywords": [
+        "build ai agents without coding",
+        "how to get cited by chatgpt"
+      ]
+    },
+    {
+      "host": "github.com",
+      "top10_serps": 2,
+      "top10_win_rate_pct": 5.3,
+      "top10_hits": 3,
+      "top3_serps": 1,
+      "top3_win_rate_pct": 2.6,
+      "top3_hits": 1,
+      "top20_serps": 1,
+      "top20_win_rate_pct": 4.3,
+      "top20_hits": 2,
+      "aio_serps": 1,
+      "aio_cite_rate_pct": 5.6,
+      "aio_hits": 1,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": 3,
+      "total_appearances": 4,
+      "sample_keywords": [
+        "ai agent templates",
+        "ai agents workshop"
+      ]
+    },
+    {
+      "host": "x.com",
+      "top10_serps": 2,
+      "top10_win_rate_pct": 5.3,
+      "top10_hits": 2,
+      "top3_serps": 1,
+      "top3_win_rate_pct": 2.6,
+      "top3_hits": 1,
+      "top20_serps": 2,
+      "top20_win_rate_pct": 8.7,
+      "top20_hits": 2,
+      "aio_serps": 1,
+      "aio_cite_rate_pct": 5.6,
+      "aio_hits": 1,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": 2,
+      "total_appearances": 3,
+      "sample_keywords": [
+        "ai automation community",
+        "grokbot"
+      ]
+    },
+    {
+      "host": "facebook.com",
+      "top10_serps": 2,
+      "top10_win_rate_pct": 5.3,
+      "top10_hits": 2,
+      "top3_serps": 1,
+      "top3_win_rate_pct": 2.6,
+      "top3_hits": 1,
+      "top20_serps": 3,
+      "top20_win_rate_pct": 13.0,
+      "top20_hits": 3,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": 3,
+      "total_appearances": 4,
+      "sample_keywords": [
+        "b2b podcast booking service",
+        "social media lead generation"
+      ]
+    },
+    {
+      "host": "forbes.com",
+      "top10_serps": 2,
+      "top10_win_rate_pct": 5.3,
+      "top10_hits": 2,
+      "top3_serps": 2,
+      "top3_win_rate_pct": 5.3,
+      "top3_hits": 2,
+      "top20_serps": 1,
+      "top20_win_rate_pct": 4.3,
+      "top20_hits": 1,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": 1,
+      "total_appearances": 2,
+      "sample_keywords": [
+        "ai agents for small business",
+        "answer engine optimization strategy"
+      ]
+    },
+    {
+      "host": "quora.com",
+      "top10_serps": 1,
+      "top10_win_rate_pct": 2.6,
+      "top10_hits": 1,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": 8,
+      "total_appearances": 1,
+      "sample_keywords": [
+        "social media lead generation"
+      ]
+    },
+    {
+      "host": "g2.com",
+      "top10_serps": 1,
+      "top10_win_rate_pct": 2.6,
+      "top10_hits": 1,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": 8,
+      "total_appearances": 1,
+      "sample_keywords": [
+        "ai agents for small business"
+      ]
+    },
+    {
+      "host": "instagram.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 1,
+      "top20_win_rate_pct": 4.3,
+      "top20_hits": 1,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 2,
+      "video_hits": 3,
+      "best_organic_rank": 14,
+      "total_appearances": 4,
+      "sample_keywords": []
+    },
+    {
+      "host": "capcut.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 1,
+      "top20_win_rate_pct": 4.3,
+      "top20_hits": 1,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": 14,
+      "total_appearances": 1,
+      "sample_keywords": []
+    },
+    {
+      "host": "tiktok.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "substack.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "dev.to",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "hashnode.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "notion.so",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "sites.google.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "slideshare.net",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "producthunt.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "capterra.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "trustpilot.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "wikipedia.org",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "podcasts.apple.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "open.spotify.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    }
+  ],
+  "absence_watchlist": [
+    {
+      "host": "quora.com",
+      "top10_serps": 1,
+      "top10_win_rate_pct": 2.6,
+      "top10_hits": 1,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": 8,
+      "total_appearances": 1,
+      "sample_keywords": [
+        "social media lead generation"
+      ]
+    },
+    {
+      "host": "substack.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "dev.to",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "hashnode.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "g2.com",
+      "top10_serps": 1,
+      "top10_win_rate_pct": 2.6,
+      "top10_hits": 1,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": 8,
+      "total_appearances": 1,
+      "sample_keywords": [
+        "ai agents for small business"
+      ]
+    },
+    {
+      "host": "capterra.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "producthunt.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "notion.so",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "sites.google.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "slideshare.net",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    },
+    {
+      "host": "trustpilot.com",
+      "top10_serps": 0,
+      "top10_win_rate_pct": 0.0,
+      "top10_hits": 0,
+      "top3_serps": 0,
+      "top3_win_rate_pct": 0.0,
+      "top3_hits": 0,
+      "top20_serps": 0,
+      "top20_win_rate_pct": 0.0,
+      "top20_hits": 0,
+      "aio_serps": 0,
+      "aio_cite_rate_pct": 0.0,
+      "aio_hits": 0,
+      "video_serps": 0,
+      "video_hits": 0,
+      "best_organic_rank": null,
+      "total_appearances": 0,
+      "sample_keywords": []
+    }
+  ],
+  "top_aio_cited_domains": [
+    {
+      "domain": "youtube.com",
+      "citations": 27,
+      "serps_cited": 9
+    },
+    {
+      "domain": "skool.com",
+      "citations": 7,
+      "serps_cited": 1
+    },
+    {
+      "domain": "elevenlabs.io",
+      "citations": 3,
+      "serps_cited": 3
+    },
+    {
+      "domain": "reddit.com",
+      "citations": 3,
+      "serps_cited": 3
+    },
+    {
+      "domain": "jotform.com",
+      "citations": 2,
+      "serps_cited": 2
+    },
+    {
+      "domain": "medium.com",
+      "citations": 2,
+      "serps_cited": 2
+    },
+    {
+      "domain": "grok.com",
+      "citations": 2,
+      "serps_cited": 1
+    },
+    {
+      "domain": "ahrefs.com",
+      "citations": 2,
+      "serps_cited": 2
+    },
+    {
+      "domain": "adoption.microsoft.com",
+      "citations": 1,
+      "serps_cited": 1
+    },
+    {
+      "domain": "help.webex.com",
+      "citations": 1,
+      "serps_cited": 1
+    },
+    {
+      "domain": "n8n.io",
+      "citations": 1,
+      "serps_cited": 1
+    },
+    {
+      "domain": "github.com",
+      "citations": 1,
+      "serps_cited": 1
+    },
+    {
+      "domain": "appexchange.salesforce.com",
+      "citations": 1,
+      "serps_cited": 1
+    },
+    {
+      "domain": "ezintegrations.ai",
+      "citations": 1,
+      "serps_cited": 1
+    },
+    {
+      "domain": "zapier.com",
+      "citations": 1,
+      "serps_cited": 1
+    }
+  ],
+  "cluster_summary": [
+    {
+      "cluster": "AEO & AI Search Visibility",
+      "serp_count": 3,
+      "advanced_count": 2,
+      "aio_present_count": 2,
+      "parasite_top10_serps": 3,
+      "top_hosts": [
+        {
+          "host": "youtube.com",
+          "hits": 12
+        },
+        {
+          "host": "medium.com",
+          "hits": 2
+        },
+        {
+          "host": "linkedin.com",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "cluster": "AI Communities (Skool)",
+      "serp_count": 2,
+      "advanced_count": 2,
+      "aio_present_count": 2,
+      "parasite_top10_serps": 2,
+      "top_hosts": [
+        {
+          "host": "skool.com",
+          "hits": 16
+        },
+        {
+          "host": "youtube.com",
+          "hits": 2
+        },
+        {
+          "host": "x.com",
+          "hits": 1
+        },
+        {
+          "host": "linkedin.com",
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "cluster": "AI Sales, Setters & Outbound",
+      "serp_count": 6,
+      "advanced_count": 5,
+      "aio_present_count": 5,
+      "parasite_top10_serps": 6,
+      "top_hosts": [
+        {
+          "host": "youtube.com",
+          "hits": 14
+        },
+        {
+          "host": "reddit.com",
+          "hits": 6
+        },
+        {
+          "host": "linkedin.com",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "cluster": "Agent Factory & No-Code",
+      "serp_count": 2,
+      "advanced_count": 2,
+      "aio_present_count": 2,
+      "parasite_top10_serps": 2,
+      "top_hosts": [
+        {
+          "host": "youtube.com",
+          "hits": 11
+        },
+        {
+          "host": "github.com",
+          "hits": 3
+        },
+        {
+          "host": "medium.com",
+          "hits": 3
+        },
+        {
+          "host": "reddit.com",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "cluster": "B2B Podcast Production & Booking",
+      "serp_count": 7,
+      "advanced_count": 1,
+      "aio_present_count": 1,
+      "parasite_top10_serps": 4,
+      "top_hosts": [
+        {
+          "host": "reddit.com",
+          "hits": 4
+        },
+        {
+          "host": "youtube.com",
+          "hits": 4
+        },
+        {
+          "host": "facebook.com",
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "cluster": "Custom AI Agents & GrokBot",
+      "serp_count": 3,
+      "advanced_count": 1,
+      "aio_present_count": 1,
+      "parasite_top10_serps": 3,
+      "top_hosts": [
+        {
+          "host": "youtube.com",
+          "hits": 6
+        },
+        {
+          "host": "reddit.com",
+          "hits": 3
+        },
+        {
+          "host": "x.com",
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "cluster": "Executive AI Consulting & Retreats",
+      "serp_count": 8,
+      "advanced_count": 1,
+      "aio_present_count": 1,
+      "parasite_top10_serps": 6,
+      "top_hosts": [
+        {
+          "host": "youtube.com",
+          "hits": 5
+        },
+        {
+          "host": "linkedin.com",
+          "hits": 3
+        },
+        {
+          "host": "reddit.com",
+          "hits": 1
+        },
+        {
+          "host": "github.com",
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "cluster": "Guerilla Lead Capture",
+      "serp_count": 3,
+      "advanced_count": 1,
+      "aio_present_count": 1,
+      "parasite_top10_serps": 3,
+      "top_hosts": [
+        {
+          "host": "skool.com",
+          "hits": 7
+        },
+        {
+          "host": "youtube.com",
+          "hits": 4
+        },
+        {
+          "host": "linkedin.com",
+          "hits": 1
+        },
+        {
+          "host": "facebook.com",
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "cluster": "Viral Video & Reels VFX",
+      "serp_count": 4,
+      "advanced_count": 3,
+      "aio_present_count": 3,
+      "parasite_top10_serps": 4,
+      "top_hosts": [
+        {
+          "host": "youtube.com",
+          "hits": 9
+        },
+        {
+          "host": "reddit.com",
+          "hits": 1
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    {
+      "keyword": "agentic ai workshop",
+      "cluster": "Executive AI Consulting & Retreats",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "online.stanford.edu",
+      "top10_parasites": [
+        {
+          "rank": 4,
+          "host": "youtube.com",
+          "title": "Complete Agentic AI Course In 10 Hours"
+        },
+        {
+          "rank": 5,
+          "host": "reddit.com",
+          "title": "Looking for the Best Agentic AI Course - Suggestions?"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "ai agent templates",
+      "cluster": "Agent Factory & No-Code",
+      "date": "2026-12-23",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": 90,
+      "cpc": 15.73,
+      "kd": 0,
+      "has_aio": true,
+      "aio_ref_count": 12,
+      "rank1_domain": "jotform.com",
+      "top10_parasites": [
+        {
+          "rank": 3,
+          "host": "github.com",
+          "title": "unionai-oss/ai-agent-template"
+        },
+        {
+          "rank": 10,
+          "host": "github.com",
+          "title": "ai-agent-template"
+        }
+      ],
+      "aio_parasites": [
+        "github.com",
+        "youtube.com"
+      ],
+      "video_hosts": [
+        "youtube.com"
+      ]
+    },
+    {
+      "keyword": "ai agents for small business",
+      "cluster": "Custom AI Agents & GrokBot",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": 390,
+      "cpc": 27.78,
+      "kd": 3,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "forbes.com",
+      "top10_parasites": [
+        {
+          "rank": 2,
+          "host": "youtube.com",
+          "title": "I Tested 7 AI Agents for Small Business: Here's What I'd Use"
+        },
+        {
+          "rank": 5,
+          "host": "youtube.com",
+          "title": "AI Agents for Small Business: What They Are and the Last ..."
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "ai agents workshop",
+      "cluster": "Executive AI Consulting & Retreats",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "aws.amazon.com",
+      "top10_parasites": [
+        {
+          "rank": 3,
+          "host": "youtube.com",
+          "title": "AI Agents FULL COURSE 2027 (2 Hours, 100% FREE)"
+        },
+        {
+          "rank": 4,
+          "host": "github.com",
+          "title": "AI Agents hands on workshop"
+        },
+        {
+          "rank": 8,
+          "host": "youtube.com",
+          "title": "Hands-On Lab Workshop: Crafting Your First AI Agents"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "ai appointment setter",
+      "cluster": "AI Sales, Setters & Outbound",
+      "date": "2026-12-22",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": 1300,
+      "cpc": 74.11,
+      "kd": 8,
+      "has_aio": true,
+      "aio_ref_count": 8,
+      "rank1_domain": "retellai.com",
+      "top10_parasites": [
+        {
+          "rank": 3,
+          "host": "reddit.com",
+          "title": "AI appointment setters : r/sales"
+        },
+        {
+          "rank": 5,
+          "host": "youtube.com",
+          "title": "Build an AI Appointment Setter in 33 minutes (FULL ..."
+        },
+        {
+          "rank": 10,
+          "host": "youtube.com",
+          "title": "Why You Need an AI Appointment Setter..."
+        }
+      ],
+      "aio_parasites": [
+        "reddit.com",
+        "youtube.com"
+      ],
+      "video_hosts": [
+        "youtube.com"
+      ]
+    },
+    {
+      "keyword": "ai automation community",
+      "cluster": "AI Communities (Skool)",
+      "date": "2026-12-23",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": 10,
+      "cpc": null,
+      "kd": null,
+      "has_aio": true,
+      "aio_ref_count": 0,
+      "rank1_domain": "aiautomationsociety.ai",
+      "top10_parasites": [
+        {
+          "rank": 2,
+          "host": "skool.com",
+          "title": "AI Automation Society"
+        },
+        {
+          "rank": 5,
+          "host": "skool.com",
+          "title": "AI Automation Society Plus"
+        },
+        {
+          "rank": 6,
+          "host": "x.com",
+          "title": "AI Automation Agencies Community ..."
+        },
+        {
+          "rank": 7,
+          "host": "linkedin.com",
+          "title": "AI Automation Society"
+        },
+        {
+          "rank": 10,
+          "host": "youtube.com",
+          "title": "How to Build & Sell AI Automations: Ultimate Beginner's ..."
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "ai business transformation",
+      "cluster": "Executive AI Consulting & Retreats",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": 70,
+      "cpc": 146.12,
+      "kd": 7,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "hec.edu",
+      "top10_parasites": [
+        {
+          "rank": 10,
+          "host": "youtube.com",
+          "title": "Empowering Business Transformation through AI"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "ai cold email agent",
+      "cluster": "AI Sales, Setters & Outbound",
+      "date": "2026-12-22",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "reddit.com",
+      "top10_parasites": [
+        {
+          "rank": 1,
+          "host": "reddit.com",
+          "title": "Does anyone have their cold email prospecting automated ..."
+        },
+        {
+          "rank": 3,
+          "host": "youtube.com",
+          "title": "How I Built a Fully Automated Outbound AI Agent (Cold ..."
+        },
+        {
+          "rank": 8,
+          "host": "linkedin.com",
+          "title": "How to build a cold email team with AI agents"
+        },
+        {
+          "rank": 9,
+          "host": "youtube.com",
+          "title": "5 NEW AI That Just Changed Cold Email Forever"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "ai customer follow up",
+      "cluster": "AI Sales, Setters & Outbound",
+      "date": "2026-12-23",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": true,
+      "aio_ref_count": 0,
+      "rank1_domain": "reddit.com",
+      "top10_parasites": [
+        {
+          "rank": 1,
+          "host": "reddit.com",
+          "title": "What's the best AI tool to automate lead follow-up at scale?"
+        },
+        {
+          "rank": 6,
+          "host": "youtube.com",
+          "title": "Never Miss a Follow-Up Again - Automate Client Check-Ins"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "ai implementation roadmap",
+      "cluster": "Executive AI Consulting & Retreats",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": 70,
+      "cpc": 59.59,
+      "kd": 1,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "gartner.com",
+      "top10_parasites": [
+        {
+          "rank": 6,
+          "host": "linkedin.com",
+          "title": "AI Implementation Strategy: Roadmap, Framework, ..."
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "ai inbox management",
+      "cluster": "Custom AI Agents & GrokBot",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": 880,
+      "cpc": 13.42,
+      "kd": 0,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "zapier.com",
+      "top10_parasites": [
+        {
+          "rank": 3,
+          "host": "reddit.com",
+          "title": "Looking for the best AI Agent for organizing my inbox + ..."
+        },
+        {
+          "rank": 5,
+          "host": "youtube.com",
+          "title": "The Best AI Email Assistants in 2026 (9 Tested)"
+        },
+        {
+          "rank": 7,
+          "host": "reddit.com",
+          "title": "An AI assistant that actually manages your inbox [Creator ..."
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "ai reactivation agent",
+      "cluster": "AI Sales, Setters & Outbound",
+      "date": "2026-12-23",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": true,
+      "aio_ref_count": 0,
+      "rank1_domain": "youtube.com",
+      "top10_parasites": [
+        {
+          "rank": 1,
+          "host": "youtube.com",
+          "title": "How I Built a Lead Reactivation AI Phone Agent (Free ..."
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": [
+        "instagram.com",
+        "linkedin.com",
+        "youtube.com"
+      ]
+    },
+    {
+      "keyword": "ai reels editing",
+      "cluster": "Viral Video & Reels VFX",
+      "date": "2026-12-22",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": 210,
+      "cpc": 9.47,
+      "kd": 9,
+      "has_aio": true,
+      "aio_ref_count": 10,
+      "rank1_domain": "canva.com",
+      "top10_parasites": [
+        {
+          "rank": 4,
+          "host": "reddit.com",
+          "title": "are there any ai-tools for creating reels? : r/photography"
+        },
+        {
+          "rank": 9,
+          "host": "youtube.com",
+          "title": "How To Edit Instagram Reels FAST With AI (Viral Formula)"
+        },
+        {
+          "rank": 10,
+          "host": "youtube.com",
+          "title": "The Ultimate Guide to Editing VIRAL Reels using AI! (Easy ..."
+        }
+      ],
+      "aio_parasites": [
+        "youtube.com"
+      ],
+      "video_hosts": [
+        "youtube.com"
+      ]
+    },
+    {
+      "keyword": "ai sales agent",
+      "cluster": "AI Sales, Setters & Outbound",
+      "date": "2026-12-22",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": 1300,
+      "cpc": 65.47,
+      "kd": 28,
+      "has_aio": true,
+      "aio_ref_count": 11,
+      "rank1_domain": "reddit.com",
+      "top10_parasites": [
+        {
+          "rank": 1,
+          "host": "reddit.com",
+          "title": "10 Best AI Sales Agents (That actually work)"
+        },
+        {
+          "rank": 7,
+          "host": "youtube.com",
+          "title": "How to Build an AI Sales Agent That Qualifies Leads & ..."
+        }
+      ],
+      "aio_parasites": [
+        "linkedin.com",
+        "youtube.com"
+      ],
+      "video_hosts": [
+        "youtube.com"
+      ]
+    },
+    {
+      "keyword": "ai strategy consulting",
+      "cluster": "Executive AI Consulting & Retreats",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": 720,
+      "cpc": 45.33,
+      "kd": 9,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "bcg.com",
+      "top10_parasites": [
+        {
+          "rank": 9,
+          "host": "linkedin.com",
+          "title": "AI Strategy Consulting 101: The What, Why, and How"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "ai video effects for reels",
+      "cluster": "Viral Video & Reels VFX",
+      "date": "2026-12-22",
+      "mode": "regular",
+      "depth_checked": 20,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "canva.com",
+      "top10_parasites": [
+        {
+          "rank": 4,
+          "host": "youtube.com",
+          "title": "The Ultimate Guide to Editing VIRAL Reels using AI! (Easy ..."
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "ai video effects pack",
+      "cluster": "Viral Video & Reels VFX",
+      "date": "2026-12-23",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": true,
+      "aio_ref_count": 0,
+      "rank1_domain": "elements.envato.com",
+      "top10_parasites": [
+        {
+          "rank": 9,
+          "host": "youtube.com",
+          "title": "Instant Music Video VFX AI After Effects Plugin Review ..."
+        },
+        {
+          "rank": 10,
+          "host": "youtube.com",
+          "title": "This AI Plugin Adds VFX To Any Video (One Prompt)"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": [
+        "youtube.com"
+      ]
+    },
+    {
+      "keyword": "ai workshop for business owners",
+      "cluster": "Executive AI Consulting & Retreats",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 20,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "academy.claude.com",
+      "top10_parasites": [
+        {
+          "rank": 7,
+          "host": "youtube.com",
+          "title": "AI for Business Full course in 11 Hours [ 2026"
+        },
+        {
+          "rank": 8,
+          "host": "linkedin.com",
+          "title": "AI Literacy for Everyone Online Training Courses"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "answer engine optimization strategy",
+      "cluster": "AEO & AI Search Visibility",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 20,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "tryprofound.com",
+      "top10_parasites": [
+        {
+          "rank": 7,
+          "host": "youtube.com",
+          "title": "Introduction to Answer Engine Optimization (AEO)"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "b2b podcast agency",
+      "cluster": "B2B Podcast Production & Booking",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": 40,
+      "cpc": 6.15,
+      "kd": 1,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "b2b-better.com",
+      "top10_parasites": [],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "b2b podcast booking service",
+      "cluster": "B2B Podcast Production & Booking",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 20,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "podcastbookers.com",
+      "top10_parasites": [
+        {
+          "rank": 10,
+          "host": "facebook.com",
+          "title": "Best Podcast Booking Agency for B2B Founders"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "best ai agents for sales",
+      "cluster": "AI Sales, Setters & Outbound",
+      "date": "2026-12-22",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": true,
+      "aio_ref_count": 0,
+      "rank1_domain": "reddit.com",
+      "top10_parasites": [
+        {
+          "rank": 1,
+          "host": "reddit.com",
+          "title": "10 Best AI Sales Agents (That actually work)"
+        },
+        {
+          "rank": 5,
+          "host": "youtube.com",
+          "title": "Which AI is The Best Salesperson?"
+        },
+        {
+          "rank": 8,
+          "host": "youtube.com",
+          "title": "Best AI Agents for Sales Productivity & CRM Automation"
+        },
+        {
+          "rank": 10,
+          "host": "youtube.com",
+          "title": "10 Best AI Agents for Sales"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": [
+        "youtube.com"
+      ]
+    },
+    {
+      "keyword": "build ai agents without coding",
+      "cluster": "Agent Factory & No-Code",
+      "date": "2026-12-23",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": 30,
+      "cpc": 12.46,
+      "kd": null,
+      "has_aio": true,
+      "aio_ref_count": 10,
+      "rank1_domain": "youtube.com",
+      "top10_parasites": [
+        {
+          "rank": 1,
+          "host": "youtube.com",
+          "title": "Build Your First AI Agent in 10 Minutes  -  No Coding"
+        },
+        {
+          "rank": 2,
+          "host": "reddit.com",
+          "title": "Creating a new AI Agent using no code and using free ..."
+        },
+        {
+          "rank": 3,
+          "host": "medium.com",
+          "title": "How I Built an AI Agent Without Writing a Single Line of Code"
+        },
+        {
+          "rank": 5,
+          "host": "youtube.com",
+          "title": "How to Build AI Agents in 2026 (no coding)"
+        },
+        {
+          "rank": 7,
+          "host": "medium.com",
+          "title": "Learning How to Build AI Agents. My First No-Code Workflow"
+        },
+        {
+          "rank": 10,
+          "host": "youtube.com",
+          "title": "From Zero to Your First AI Agent in 25 Minutes (No Coding)"
+        }
+      ],
+      "aio_parasites": [
+        "medium.com",
+        "reddit.com",
+        "youtube.com"
+      ],
+      "video_hosts": [
+        "youtube.com"
+      ]
+    },
+    {
+      "keyword": "business trip tax deduction",
+      "cluster": "Executive AI Consulting & Retreats",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": 140,
+      "cpc": 1.38,
+      "kd": 7,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "irs.gov",
+      "top10_parasites": [],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "executive mastermind retreat",
+      "cluster": "Executive AI Consulting & Retreats",
+      "date": "2026-12-23",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": true,
+      "aio_ref_count": 0,
+      "rank1_domain": "franchiseassembly.com",
+      "top10_parasites": [],
+      "aio_parasites": [],
+      "video_hosts": [
+        "instagram.com",
+        "youtube.com"
+      ]
+    },
+    {
+      "keyword": "get booked on podcasts",
+      "cluster": "B2B Podcast Production & Booking",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 20,
+      "volume": null,
+      "cpc": null,
+      "kd": 29,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "podmatch.com",
+      "top10_parasites": [
+        {
+          "rank": 5,
+          "host": "reddit.com",
+          "title": "Anyone here managed to get booked as a podcast guest? ..."
+        },
+        {
+          "rank": 9,
+          "host": "youtube.com",
+          "title": "How To Get Booked On Podcasts As A Guest"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "grokbot",
+      "cluster": "Custom AI Agents & GrokBot",
+      "date": "2026-12-23",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": 165000,
+      "cpc": 2.75,
+      "kd": 44,
+      "has_aio": true,
+      "aio_ref_count": 8,
+      "rank1_domain": "grok.com",
+      "top10_parasites": [
+        {
+          "rank": 2,
+          "host": "x.com",
+          "title": "Grok Bot"
+        },
+        {
+          "rank": 5,
+          "host": "youtube.com",
+          "title": "How to Use Grok Bot for Beginners"
+        },
+        {
+          "rank": 7,
+          "host": "reddit.com",
+          "title": "r/GrokBot"
+        },
+        {
+          "rank": 9,
+          "host": "youtube.com",
+          "title": "How to Use Grok Bot (AI Agents for Beginners)"
+        }
+      ],
+      "aio_parasites": [
+        "x.com",
+        "youtube.com"
+      ],
+      "video_hosts": []
+    },
+    {
+      "keyword": "how to get cited by chatgpt",
+      "cluster": "AEO & AI Search Visibility",
+      "date": "2026-12-23",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": null,
+      "cpc": null,
+      "kd": 3,
+      "has_aio": true,
+      "aio_ref_count": 11,
+      "rank1_domain": "searchengineland.com",
+      "top10_parasites": [
+        {
+          "rank": 3,
+          "host": "medium.com",
+          "title": "How to Get Your Content Cited by ChatGPT and AI Search ..."
+        },
+        {
+          "rank": 7,
+          "host": "linkedin.com",
+          "title": "How to get cited by ChatGPT: what 490 AI answers show"
+        },
+        {
+          "rank": 9,
+          "host": "youtube.com",
+          "title": "How to Get Cited by ChatGPT (1.4 Million Prompt Study ..."
+        }
+      ],
+      "aio_parasites": [
+        "medium.com",
+        "youtube.com"
+      ],
+      "video_hosts": [
+        "youtube.com"
+      ]
+    },
+    {
+      "keyword": "how to rank in chatgpt",
+      "cluster": "AEO & AI Search Visibility",
+      "date": "2026-12-22",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": 170,
+      "cpc": 19.06,
+      "kd": 15,
+      "has_aio": true,
+      "aio_ref_count": 13,
+      "rank1_domain": "powerdigitalmarketing.com",
+      "top10_parasites": [
+        {
+          "rank": 4,
+          "host": "linkedin.com",
+          "title": "How to Rank on ChatGPT Cheat Sheet: | Connor Gillivan"
+        },
+        {
+          "rank": 7,
+          "host": "youtube.com",
+          "title": "How to Rank in ChatGPT: Build Your AI Visibility Action Plan"
+        }
+      ],
+      "aio_parasites": [
+        "youtube.com"
+      ],
+      "video_hosts": []
+    },
+    {
+      "keyword": "podcast booking agency",
+      "cluster": "B2B Podcast Production & Booking",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": 210,
+      "cpc": 14.15,
+      "kd": 15,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "podcastbookers.com",
+      "top10_parasites": [
+        {
+          "rank": 5,
+          "host": "reddit.com",
+          "title": "Looking for podcast...\"agent\"?"
+        },
+        {
+          "rank": 9,
+          "host": "youtube.com",
+          "title": "How to Know If You Should Hire a Podcast Booking Agency"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "podcast guest booking agency",
+      "cluster": "B2B Podcast Production & Booking",
+      "date": "2026-12-23",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": null,
+      "cpc": null,
+      "kd": 0,
+      "has_aio": true,
+      "aio_ref_count": 12,
+      "rank1_domain": "podmatch.com",
+      "top10_parasites": [],
+      "aio_parasites": [
+        "reddit.com",
+        "youtube.com"
+      ],
+      "video_hosts": []
+    },
+    {
+      "keyword": "podcast production agency",
+      "cluster": "B2B Podcast Production & Booking",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": 390,
+      "cpc": 21.84,
+      "kd": 5,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "resonaterecordings.com",
+      "top10_parasites": [],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "podcast production service",
+      "cluster": "B2B Podcast Production & Booking",
+      "date": "2026-12-23",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": 390,
+      "cpc": 23.96,
+      "kd": 7,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "reddit.com",
+      "top10_parasites": [
+        {
+          "rank": 1,
+          "host": "reddit.com",
+          "title": "Any recommendations for affordable podcast production ..."
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "short form video editing templates",
+      "cluster": "Viral Video & Reels VFX",
+      "date": "2026-12-23",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": true,
+      "aio_ref_count": 0,
+      "rank1_domain": "elements.envato.com",
+      "top10_parasites": [
+        {
+          "rank": 3,
+          "host": "youtube.com",
+          "title": "How to Create Templates And Organize Short Form Videos ..."
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "skool ai community",
+      "cluster": "AI Communities (Skool)",
+      "date": "2026-12-23",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": 10,
+      "cpc": null,
+      "kd": null,
+      "has_aio": true,
+      "aio_ref_count": 9,
+      "rank1_domain": "skool.com",
+      "top10_parasites": [
+        {
+          "rank": 1,
+          "host": "skool.com",
+          "title": "AI Automation Society"
+        },
+        {
+          "rank": 2,
+          "host": "skool.com",
+          "title": "Skool: Discover Communities or Create Your Own"
+        },
+        {
+          "rank": 3,
+          "host": "skool.com",
+          "title": "AI Community"
+        },
+        {
+          "rank": 5,
+          "host": "skool.com",
+          "title": "Discover Communities or Create Your Own"
+        },
+        {
+          "rank": 6,
+          "host": "skool.com",
+          "title": "AI Automation (A-Z)"
+        },
+        {
+          "rank": 7,
+          "host": "youtube.com",
+          "title": "Best AI Skool Community"
+        },
+        {
+          "rank": 8,
+          "host": "skool.com",
+          "title": "AI Automation Agency Hub"
+        },
+        {
+          "rank": 10,
+          "host": "skool.com",
+          "title": "AI Automation Society Plus"
+        }
+      ],
+      "aio_parasites": [
+        "skool.com"
+      ],
+      "video_hosts": []
+    },
+    {
+      "keyword": "skool lead generation",
+      "cluster": "Guerilla Lead Capture",
+      "date": "2026-12-22",
+      "mode": "advanced",
+      "depth_checked": 20,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": true,
+      "aio_ref_count": 0,
+      "rank1_domain": "skool.com",
+      "top10_parasites": [
+        {
+          "rank": 1,
+          "host": "skool.com",
+          "title": "Lead Gen Insiders by LGJ"
+        },
+        {
+          "rank": 2,
+          "host": "skool.com",
+          "title": "Lead Gen Secrets"
+        },
+        {
+          "rank": 3,
+          "host": "skool.com",
+          "title": "Lead Generation Academy"
+        },
+        {
+          "rank": 4,
+          "host": "skool.com",
+          "title": "Leadbase Pro"
+        },
+        {
+          "rank": 5,
+          "host": "skool.com",
+          "title": "Jay Feldman"
+        },
+        {
+          "rank": 6,
+          "host": "skool.com",
+          "title": "Lead Generation"
+        },
+        {
+          "rank": 7,
+          "host": "youtube.com",
+          "title": "Lead Generation Secrets: Use Communities Like Skool To ..."
+        },
+        {
+          "rank": 10,
+          "host": "skool.com",
+          "title": "Leadbase"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "social media lead generation",
+      "cluster": "Guerilla Lead Capture",
+      "date": "2026-12-22",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": 170,
+      "cpc": 32.88,
+      "kd": 4,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "sproutsocial.com",
+      "top10_parasites": [
+        {
+          "rank": 2,
+          "host": "linkedin.com",
+          "title": "Social Media Lead Generation Tactics"
+        },
+        {
+          "rank": 3,
+          "host": "facebook.com",
+          "title": "10 strategies for social media lead generation"
+        },
+        {
+          "rank": 7,
+          "host": "youtube.com",
+          "title": "How to Generate Leads via Social Media Posts"
+        },
+        {
+          "rank": 8,
+          "host": "quora.com",
+          "title": "How do I generate leads through social media?"
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    },
+    {
+      "keyword": "whatsapp lead generation automation",
+      "cluster": "Guerilla Lead Capture",
+      "date": "2026-12-22",
+      "mode": "regular",
+      "depth_checked": 10,
+      "volume": null,
+      "cpc": null,
+      "kd": null,
+      "has_aio": null,
+      "aio_ref_count": null,
+      "rank1_domain": "youtube.com",
+      "top10_parasites": [
+        {
+          "rank": 1,
+          "host": "youtube.com",
+          "title": "Automate WhatsApp lead generation with N8N (no code, ..."
+        },
+        {
+          "rank": 3,
+          "host": "reddit.com",
+          "title": "Whatsapp message automation for leads- Are you doing it?"
+        },
+        {
+          "rank": 8,
+          "host": "youtube.com",
+          "title": "How to Generate Leads on WhatsApp with Click ..."
+        }
+      ],
+      "aio_parasites": [],
+      "video_hosts": []
+    }
+  ]
+}
