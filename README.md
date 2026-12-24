@@ -31,6 +31,7 @@ Every template in this repository follows three operator rules:
 | 06 | **Podcast Guest Booking Rubric** | Qualifying B2B shows and building show-notes barnacles for permanent citations | Low | Yes (pitch approval) | [`templates/06-podcast-guest-booking-rubric.md`](templates/06-podcast-guest-booking-rubric.md) |
 | 07 | **30-Day Parasite SEO Cadence** | Weekly publishing sprint matched to live 2026 SERP host win rates | Low | Yes (live publishing) | [`templates/07-30-day-parasite-seo-cadence.md`](templates/07-30-day-parasite-seo-cadence.md) |
 | 08 | **AI Agent Approval, Exception & Dead-Man Alert Test Pack** | Staging stop-tests for conflicting records, missed heartbeats, revoked approvals, and refund reminders | Low | Yes (pass/fail sign-off) | [`templates/08-ai-agent-approval-exception-dead-man-test-pack/README.md`](templates/08-ai-agent-approval-exception-dead-man-test-pack/README.md) plus `test-cases.json`, `checklist.html`, and `ai-agent-test-pack.pdf` |
+| 09 | **7-Day AI Tool Stack Audit (Keep / Downgrade / Cut Scorecard)** | Keep, downgrade, or cut AI seats after a 7-day stack audit with synthetic Example Data | Low | No | [`templates/09-ai-tool-stack-audit-keep-cut-scorecard/README.md`](templates/09-ai-tool-stack-audit-keep-cut-scorecard/README.md) plus `stack-audit-scorecard.json`, `scorecard.html`, `print.html`, and `ai-tool-stack-audit.pdf` |
 
 ---
 
