@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7-Day AI Tool Stack Audit | ClawRevOps AI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#090a0d;font:500 14px/1.5 Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.brand,.metric strong,.num{font-family:"Space Grotesk",Arial,sans-serif}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(94%,1520px);margin:auto}
+header{background:#090a0d;color:#f6f7f9;padding-bottom:26px}
+.flex,.tools,.brand,button,.tag,footer a,.status{display:flex;align-items:center;gap:10px}
+.flex{justify-content:space-between}
+.top{height:60px;border-bottom:1px solid #222633}
+.brand{font-size:19px;font-weight:700;letter-spacing:-.6px}
+.brand svg{color:#ffb431;width:29px;height:29px;stroke-width:2.1}
+.tag{font:700 11px Manrope,Arial,sans-serif;letter-spacing:1.65px;color:#38d9e8;border-left:1px solid #394052;padding-left:18px;margin-left:8px}
+button,a{cursor:pointer}
+button{font:800 13px Manrope,Arial,sans-serif;color:inherit;border:1px solid #d9dce3;background:white;justify-content:center;gap:8px;padding:0 15px;height:39px;border-radius:8px;white-space:nowrap}
+button:hover{background:#edf0f4;border-color:#a9afbc}
+button:disabled{opacity:.45;cursor:default}
+header button{background:#12141a;border-color:#343946}
+header button:hover{background:#222633}
+.quiet,.icon{background:transparent;border-color:transparent;color:#535c6d}
+.icon{padding:0;width:31px;height:33px;border-radius:6px}
+.icon[aria-expanded=true]{background:#090a0d;color:#ffb431}
+#help{padding:0 6px;color:#d5dbe5}
+#help:hover{color:#ffb431}
+.primary,.primary:hover{background:#ffb431;color:#090a0d;border-color:#ffb431}
+.primary:hover{background:#f59e0b}
+.title{padding:19px 0 20px;align-items:flex-end;gap:20px}
+h1{font-size:clamp(32px,3vw,46px);line-height:1.1;letter-spacing:-1.8px}
+h1 span{color:#ffb431}
+.title p{margin-top:8px;color:#b8becc;font-size:14px}
+.title .tools{padding-bottom:3px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr) 1.62fr;background:#12141a;border:1px solid #222633;border-radius:14px;padding:19px 0}
+.metric{padding:0 clamp(16px,1.7vw,28px);border-right:1px solid #2c303e;min-width:0}
+.metric:last-child{border:0}
+.metric p{font-size:13px;font-weight:600;color:#c6cad4}
+.metric strong{display:block;font-size:clamp(26px,2.4vw,38px);line-height:1.15;letter-spacing:-1.2px;overflow-wrap:anywhere;margin-top:9px}
+#savings{color:#74f2cd}
+#annual{color:#ffb431}
+#segments{display:flex;height:7px;gap:4px;border-radius:3px;overflow:hidden;background:#222633;margin:13px 0 10px}
+#counts{display:flex;justify-content:space-between;gap:5px;font-weight:600;font-size:11px;color:#c6cad4}
+#counts b{margin-left:4px;font-size:13px}
+.keep{background:#74f2cd}
+.downgrade{background:#ffb431}
+.cut{background:#ff9686}
+.merge{background:#38d9e8}
+.pilot{background:#c1dce5}
+main{padding-top:22px}
+.panel,dialog{background:white;border-radius:15px;border:1px solid #dee1e7;box-shadow:0 3px 9px #090a0d05}
+.panel{overflow:hidden}
+.bar{padding:16px 22px}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.7px}
+.status{display:inline-flex;border-radius:20px;font-size:11px;color:#734800;font-weight:800;background:#fff3d9;padding:5px 11px;gap:6px}
+.status:before{content:"";background:#f59e0b;border-radius:50%;width:7px;height:7px}
+[hidden]{display:none!important}
+.sub{margin-top:6px;color:#596174;font-size:12.5px}
+.grid{display:grid;grid-template-columns: minmax(180px,2.15fr)  .9fr .84fr .88fr 1.72fr .88fr 1.26fr .85fr .95fr 1.26fr 66px;align-items:center;column-gap:10px;padding:0 22px}
+.labels{background:#f6f7f9;border-block:1px solid #e2e5eb;min-height:53px;color:#424b5a;font-size:12px;font-weight:800;line-height:1.35}
+.labels small{color:#636c7c;font-weight:600;font-size:11px;display:block}
+.labels>*:nth-child(10),.labels>*:last-child{text-align:center}
+.entry+.entry{border-top:1px solid #e7e9ee}
+.entry .grid{min-height:67px;padding-block:10px}
+.entry:hover{background:#fcfcfd}
+.cell{min-width:0;display:block}
+.cell>span:first-child{display:none}
+input,select,textarea{display:block;width:100%;min-width:0;font:600 13px/1.4 Manrope,Arial,sans-serif;letter-spacing:0;color:#12141a;background:white;border:1px solid #dde1e7;border-radius:7px;height:35px;padding:0 9px;font-variant-numeric:tabular-nums}
+input[type=number]{appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
+select{padding:0 5px;cursor:pointer;font-size:12px}
+input:hover,select:hover,textarea:hover{border-color:#a7afbc}
+:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+input:invalid{border-color:#bb422c}
+input.plain{background:transparent;border:1px solid transparent;padding:0 2px;height:25px;font-size:14px;font-weight:800;margin-left:-3px}
+input.plain:hover{border-color:#d9dce3}
+input.cat{font-size:12px;font-weight:600;color:#525d70;height:22px}
+.kind{display:flex;align-items:center;gap:5px}
+.kind small{font-size:10px;white-space:nowrap;font-weight:700;color:#765100}
+.kind small{padding-right:6px}
+.num{font-size:16px;font-weight:700;letter-spacing:-.3px;overflow-wrap:anywhere}
+.negative{color:#ac3924}
+.verdict{text-align:center}
+.pill{display:inline-flex;height:26px;padding:0 11px;align-items:center;border-radius:20px;letter-spacing:.6px;font:800 10.5px Manrope,Arial,sans-serif;text-transform:uppercase}
+.actions{display:flex;justify-content:flex-end;gap:3px}
+.detail{display:grid;grid-template-columns:1fr 2fr 180px;gap:20px;padding:15px 22px 21px;background:#f6f7f9;font-size:12px;align-items:center}
+.detail label{font-weight:800}
+.detail input,.detail textarea{margin-top:6px}
+textarea{padding:7px 9px;height:60px;resize:vertical}
+.detail input:disabled{background:#edf0f4}
+#empty{text-align:center;padding:42px 15px;color:#535c6d}
+.hint{display:flex;align-items:center;gap:8px;color:#4a5365;font-size:12px;margin:13px 4px 0}
+footer{padding:16px 0 15px;font-size:12px;color:#586174}
+footer a{color:#323b4c;gap:5px;text-decoration:none;font-weight:800}
+footer a:hover{text-decoration:underline}
+footer svg{width:14px}
+footer .tools{gap:20px}
+dialog{padding:24px;width:min(540px,92vw);max-height:90vh;color:#12141a}
+dialog::backdrop{background:#090a0da8}
+dialog p{margin-top:14px}
+dialog ol{padding-left:20px}
+dialog li{margin:6px 0}
+.printonly{display:none}
+@media(max-width:1270px){
+.grid{padding-inline:14px;column-gap:6px;grid-template-columns:minmax(163px,2fr) .85fr .8fr .8fr 143px 70px 105px .8fr .94fr 108px 63px}
+.kpis{grid-template-columns:repeat(4,1fr) 340px}
+.wrap{width:96%}
+}
+@media(max-width:1120px){
+.wrap{width:92%}
+.title,.bar{align-items:flex-start;flex-direction:column;gap:14px}
+.title{padding:22px 0}
+.kpis{grid-template-columns:repeat(4,1fr);row-gap:18px}
+.metric:last-child{grid-column:1/-1;border-top:1px solid #2c303e;padding-top:14px}
+.metric:nth-child(4){border:0}
+.labels{display:none}
+.entry{border-top:1px solid #e7e9ee}
+.entry .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding:20px}
+.name{grid-column:span 2}
+.blocker{grid-column:span 2;grid-row:2}
+.cell>span:first-child{display:block;color:#535c6d;font-weight:700;font-size:11px;margin-bottom:4px}
+.actions{grid-column:6;grid-row:1}
+.detail{grid-template-columns:1fr}
+.verdict{text-align:left}
+.kind small:before{content:""}
+footer{flex-wrap:wrap}
+}
+@media(min-width:701px) and (max-width:850px){.metric p{min-height:39px}}
+@media(max-width:700px){
+.wrap{width:93%}
+.tools{gap:6px;flex-wrap:wrap}
+.top{height:56px}
+.brand{font-size:15px;gap:6px}
+.tag{font-size:9px;letter-spacing:.7px;padding-left:9px;margin-left:2px}
+.brand svg{width:22px}
+button{padding:0 9px;font-size:11px;gap:5px}
+button svg{width:14px}
+#help svg,.title button svg{display:none}
+.title p{font-size:13px}
+.kpis{grid-template-columns:repeat(2,1fr)}
+.metric:nth-child(2){border:0}
+.metric p{font-size:11px}
+.metric strong{font-size:24px}
+#counts{font-size:10px;flex-wrap:wrap}
+.bar{padding:16px}
+.bar .tools{gap:5px}
+h2{font-size:20px}
+.status{font-size:10px}
+.entry .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
+.actions{grid-row:6;grid-column:2}
+.name{grid-column:span 2}
+.blocker{grid-column:span 1;grid-row:auto}
+.kind{justify-content:space-between}
+select{font-size:11px;padding:0 2px}
+.hint{align-items:flex-start}
+}
+@media print{
+@page{size:A4 landscape;margin:9mm}
+body{background:white;font-size:10pt;print-color-adjust:exact}
+.wrap{width:100%}
+header{background:white;color:#090a0d;padding:0}
+.top,.title .tools,.panel,.hint,dialog{display:none}
+h1,h1 span,.title p{color:#090a0d}
+.title{padding:0 0 12px}
+.kpis{display:flex;justify-content:space-between;background:#12141a;color:white;break-inside:avoid;padding:14px 0}
+.metric{padding:0 14px}
+.metric strong{font-size:20px}
+.metric:last-child{border:0;padding-top:0;min-width:28%}
+.printonly{display:block}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:8.4pt;line-height:1.32;margin-top:10px}
+th,td{border:1px solid #c3c9d4;text-align:left;padding:5px;overflow-wrap:anywhere;white-space:pre-wrap}
+tr{break-inside:avoid}
+td:first-child,th:first-child{width:15%}
+td:nth-child(2),th:nth-child(2),td:nth-child(6),th:nth-child(6){width:6%}
+td:nth-child(5),th:nth-child(5){width:9%}
+td:last-child,th:last-child{width:23%}
+th{background:#f6f7f9}
+footer p{display:none}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="layers" viewBox="0 0 24 24"><path d="M2 7 12 2 22 7 12 12Z" fill="currentColor"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+<symbol id="printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></symbol>
+<symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M4 3h16v12l-6 6H4zM14 21v-6h6M8 8h8M8 12h4"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</svg>
+<header><div class="wrap">
+<div class="top flex">
+<div class="brand"><svg><use href="#layers"/></svg>ClawRevOps AI<span class="tag">TEMPLATE 09</span></div>
+<button class="quiet" id="help"><svg><use href="#book"/></svg>Scoring guide</button>
+</div>
+<div class="title flex">
+<div><h1><span>7-Day</span> AI Tool Stack Audit</h1><p>Keep, downgrade or cut each seat based on time saved after review.</p></div>
+<div class="tools">
+<button id="csv"><svg><use href="#download"/></svg>Export CSV</button>
+<button id="json"><svg><use href="#download"/></svg>Export JSON</button>
+<button id="print"><svg><use href="#printer"/></svg>Print / Save PDF</button>
+</div>
+</div>
+<section class="kpis" aria-label="Projected costs in US dollars" aria-live="polite">
+<div class="metric"><p>Current Monthly Spend</p><strong id="current"></strong></div>
+<div class="metric"><p>Projected Keep Spend</p><strong id="projected"></strong></div>
+<div class="metric"><p>Net Monthly Savings</p><strong id="savings"></strong></div>
+<div class="metric"><p>Annualized Savings</p><strong id="annual"></strong></div>
+<div class="metric"><p>Count by Verdict</p><div id="segments"></div><div id="counts"></div></div>
+</section>
+</div></header>
+<main class="wrap">
+<section class="panel" aria-label="Tool inventory">
+<div class="bar flex">
+<div><div class="tools"><h2>Tool inventory</h2><span id="status" class="status">Example Data Loaded</span></div>
+<p class="sub" id="notice"></p></div>
+<div class="tools">
+<button class="quiet" id="clear">Clear Examples</button>
+<button id="reset"><svg><use href="#resetIcon"/></svg>Reset Examples</button>
+<button class="primary" id="add"><svg><use href="#plus"/></svg>Add Tool</button>
+</div>
+</div>
+<div class="grid labels" aria-hidden="true">
+<div>Tool name<small>Category</small></div><div>Monthly<small>Cost ($)</small></div><div>Saved<small>Hours / wk</small></div><div>Rework<small>Min / wk</small></div><div>Free-tier blocker</div><div>Overlap<small>Core stack</small></div><div>Workflow<small>Dependency</small></div><div>Net hours<small>Per week</small></div><div>Cost per<small>Net hour</small></div><div>Verdict</div><div>Actions</div>
+</div>
+<div id="rows"></div>
+<p id="empty" hidden>Add a tool to start scoring your own subscriptions.</p>
+</section>
+<p class="hint"><svg><use href="#info"/></svg>Projected spend includes Keep and Pilot seats. Use the notes icon to log evidence and any added replacement cost.</p>
+<section class="printonly" id="report"></section>
+</main>
+<footer class="wrap flex">
+<p>USD · Edits stay in this tab. Export your work before closing or reloading.</p>
+<div class="tools">
+<a href="https://github.com/10xcoldleads/awesome-ai-revops-agent-templates?utm_source=leadmagnet&amp;utm_medium=doc&amp;utm_campaign=grokbot&amp;utm_content=t09_stack_audit_html_footer">GitHub templates <svg><use href="#arrow"/></svg></a>
+<a href="https://www.clawrevops.ai/?utm_source=leadmagnet&amp;utm_medium=doc&amp;utm_campaign=grokbot&amp;utm_content=t09_stack_audit_html_footer">ClawRevOps AI <svg><use href="#arrow"/></svg></a>
+</div>
+</footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="flex"><h2 id="guideTitle">Scoring guide</h2><button id="close">Close</button></div>
+<p><b>Day 0.</b> Record the original monthly cost of each seat. Divide annual fees by 12. Use Notes for the owner, deadline and acceptance check.</p>
+<p><b>Days 1 to 5.</b> Pause non-core seats or test free access. Compare matched tasks. Enter fallback time through acceptance minus paid first-pass time in hours. Enter paid verification, retries and fixes separately in minutes.</p>
+<p><b>Day 6.</b> Net weekly hours saved = saved hours minus rework minutes / 60. Effective cost per net hour = monthly cost × 12 / (net hours × 52). N/A means no positive time savings.</p>
+<p>Mark a workflow Required if dropping it breaks a commitment. A minor extra step still meets the deadline. A Hard Stop blocks delivery on free. Apply the first match.</p>
+<ol>
+<li><b>Pilot</b> if the workflow is untested. Set a review date.</li>
+<li><b>Merge</b> if the core stack passed the same checks.</li>
+<li><b>Cut</b> if optional and net hours are zero or negative.</li>
+<li><b>Keep</b> if the free tier hits a Hard Stop.</li>
+<li><b>Downgrade</b> all remaining seats to free.</li>
+</ol>
+<p><b>Day 7.</b> Verify handoffs before canceling. Subtract projected spend from original spend and multiply the monthly difference by 12 for an annual estimate. Check actual invoices again in 30 days.</p>
+</dialog>
+<script type="application/json" id="examples">
+[
+  {
+    "data_label": "Example Data",
+    "tool_name": "Coding & audit CLI",
+    "category": "Engineering",
+    "monthly_cost": 120,
+    "weekly_hours_saved": 6.5,
+    "weekly_rework_minutes": 90,
+    "free_tier_blocker": "Hard Stop",
+    "core_overlap": "No",
+    "workflow_dependency": "Required",
+    "replacement_monthly_cost": 0,
+    "notes": "The free run cap stops the required code review before release.",
+    "net_weekly_hours_saved": 5,
+    "effective_cost_per_net_hour": 5.54,
+    "verdict": "Keep"
+  },
+  {
+    "data_label": "Example Data",
+    "tool_name": "General chat pro",
+    "category": "Research",
+    "monthly_cost": 24,
+    "weekly_hours_saved": 1,
+    "weekly_rework_minutes": 15,
+    "free_tier_blocker": "Minor Tab-Switch",
+    "core_overlap": "No",
+    "workflow_dependency": "Optional",
+    "replacement_monthly_cost": 0,
+    "notes": "Free handles four of five tasks directly. Paste the last brief in a separate tab.",
+    "net_weekly_hours_saved": 0.75,
+    "effective_cost_per_net_hour": 7.38,
+    "verdict": "Downgrade"
+  },
+  {
+    "data_label": "Example Data",
+    "tool_name": "Meeting writer",
+    "category": "Writing",
+    "monthly_cost": 18,
+    "weekly_hours_saved": 0.5,
+    "weekly_rework_minutes": 45,
+    "free_tier_blocker": "None",
+    "core_overlap": "No",
+    "workflow_dependency": "Optional",
+    "replacement_monthly_cost": 0,
+    "notes": "Correcting names and action owners takes longer than drafting the optional recap.",
+    "net_weekly_hours_saved": -0.25,
+    "effective_cost_per_net_hour": null,
+    "verdict": "Cut"
+  },
+  {
+    "data_label": "Example Data",
+    "tool_name": "Scheduled scraper",
+    "category": "Automation",
+    "monthly_cost": 48,
+    "weekly_hours_saved": 2.5,
+    "weekly_rework_minutes": 30,
+    "free_tier_blocker": "Hard Stop",
+    "core_overlap": "Yes",
+    "workflow_dependency": "Required",
+    "replacement_monthly_cost": 0,
+    "notes": "GrokBot schedules Playwright and Scrapling. The replacement file passed field and deadline checks.",
+    "net_weekly_hours_saved": 2,
+    "effective_cost_per_net_hour": 5.54,
+    "verdict": "Merge"
+  },
+  {
+    "data_label": "Example Data",
+    "tool_name": "Hermes specialist",
+    "category": "Agent runtime",
+    "monthly_cost": 0,
+    "weekly_hours_saved": 1.5,
+    "weekly_rework_minutes": 30,
+    "free_tier_blocker": "None",
+    "core_overlap": "No",
+    "workflow_dependency": "Untested",
+    "replacement_monthly_cost": 0,
+    "notes": "Finish the 14-day staging test and verify routing before paying for infrastructure.",
+    "net_weekly_hours_saved": 1,
+    "effective_cost_per_net_hour": 0,
+    "verdict": "Pilot"
+  }
+]
+</script>
+<template id="rowTemplate">
+<article class="entry">
+<div class="grid">
+<div class="name cell"><span>Tool name and category</span>
+<input class="plain" name="tool_name" aria-label="Tool name" placeholder="Tool name">
+<div class="kind"><input class="plain cat" name="category" aria-label="Category" placeholder="Category"><small>Example Data</small></div></div>
+<label class="cell"><span>Monthly cost ($)</span><input type="number" min="0" step="0.01" name="monthly_cost" aria-label="Monthly cost ($)"></label>
+<label class="cell"><span>Saved hours / wk</span><input type="number" step="any" name="weekly_hours_saved" aria-label="Weekly hours saved"></label>
+<label class="cell"><span>Rework min / wk</span><input type="number" min="0" step="any" name="weekly_rework_minutes" aria-label="Weekly rework minutes"></label>
+<label class="cell blocker"><span>Free-tier blocker</span><select name="free_tier_blocker" aria-label="Free-tier blocker"><option>None</option><option>Minor Tab-Switch</option><option>Hard Stop</option></select></label>
+<label class="cell"><span>Core overlap</span><select name="core_overlap" aria-label="Overlap with core stack"><option>No</option><option>Yes</option></select></label>
+<label class="cell"><span>Dependency</span><select name="workflow_dependency" aria-label="Workflow dependency"><option>Untested</option><option>Required</option><option>Optional</option></select></label>
+<div class="cell"><span>Net hours / wk</span><output class="num net" aria-label="Net weekly hours saved"></output></div>
+<div class="cell"><span>Cost per net hour</span><output class="num rate" aria-label="Effective cost per net hour"></output></div>
+<div class="cell verdict"><span>Verdict</span><output class="pill"></output></div>
+<div class="actions">
+<button class="icon toggle" title="Notes and replacement cost" aria-label="Notes and replacement cost" aria-expanded="false"><svg><use href="#note"/></svg></button>
+<button class="icon remove" title="Remove tool" aria-label="Remove tool"><svg><use href="#trash"/></svg></button>
+</div>
+</div>
+<div class="detail" hidden>
+<div><strong class="reason"></strong><p class="why"></p></div>
+<label>Notes<textarea name="notes" placeholder="Owner, acceptance check, renewal and next action"></textarea></label>
+<label>Replacement cost ($/mo)<input name="replacement_monthly_cost" type="number" min="0" step="0.01"></label>
+</div>
+</article>
+</template>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const examples = JSON.parse(byId("examples").textContent);
+const reasons = {
+  Keep:"The free tier blocks delivery. Record the blocked step before renewal.",
+  Downgrade:"Free can cover the work. Check the next delivery after switching.",
+  Cut:"The task is optional and saves no time after review. Save needed files first.",
+  Merge:"The core stack can cover this task. Verify the handoff before canceling.",
+  Pilot:"Evidence is incomplete. Name a test owner, pass check and review date."
+};
+const colors = {Keep:"#74f2cd",Downgrade:"#ffb431",Cut:"#ff9686",Merge:"#38d9e8",Pilot:"#c1dce5"};
+const money = n => n.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
+const cents = n => Math.round(n*100);
+const round = n => Math.round(n*1e8)/1e8;
+let audit, changedExamples = false;
+function decide(row,net){
+  if(row.workflow_dependency==="Untested") return "Pilot";
+  if(row.core_overlap==="Yes") return "Merge";
+  if(row.workflow_dependency==="Optional" && net<=0) return "Cut";
+  if(row.free_tier_blocker==="Hard Stop") return "Keep";
+  return "Downgrade";
+}
+function addRow(data){
+  const el = byId("rowTemplate").content.firstElementChild.cloneNode(true);
+  el.dataset.example = data ? "yes":"no";
+  el.querySelector("small").hidden = !data;
+  for(const field of el.querySelectorAll("[name]")){
+    if(data) field.value=data[field.name];
+    else if(field.type==="number") field.value=0;
+    field.addEventListener("input",()=>{
+      if(data) changedExamples=true;
+      update();
+    });
+    if(field.type==="number"){
+      field.addEventListener("change",()=>{
+        const n = Number(field.value);
+        field.value = field.step==="0.01" ? cents(Math.max(0,n))/100 : field.min==="0" ? Math.max(0,n) : n;
+        update();
+      });
+    }
+  }
+  const toggle = el.querySelector(".toggle");
+  toggle.onclick=()=>{
+    const panel=el.querySelector(".detail");
+    panel.hidden=!panel.hidden;
+    toggle.setAttribute("aria-expanded",String(!panel.hidden));
+    if(!panel.hidden) panel.querySelector("textarea").focus();
+  };
+  el.querySelector(".remove").onclick=()=>{
+    if(!confirm("Remove this tool and its notes?")) return;
+    el.remove();
+    update();
+  };
+  byId("rows").append(el);
+  return el;
+}
+function readRow(el){
+  const row={data_label:el.dataset.example==="yes"?"Example Data":"User Data"};
+  for(const field of el.querySelectorAll("[name]")){
+    if(field.type!=="number") row[field.name]=field.value;
+    else {
+      const n=Number(field.value);
+      row[field.name]=field.step==="0.01" ? cents(Math.max(0,n))/100 : field.min==="0" ? Math.max(0,n) : n;
+    }
+  }
+  const net=round(row.weekly_hours_saved-row.weekly_rework_minutes/60);
+  const rate=net>0 ? cents(row.monthly_cost*12/(net*52))/100 : null;
+  const verdict=decide(row,net);
+  const retained=verdict==="Keep" || verdict==="Pilot";
+  const replacement=el.querySelector('[name="replacement_monthly_cost"]');
+  replacement.disabled=retained;
+  if(retained) row.replacement_monthly_cost=0;
+  row.net_weekly_hours_saved=net;
+  row.effective_cost_per_net_hour=rate;
+  row.verdict=verdict;
+  row.projected_monthly_cost=retained?row.monthly_cost:row.replacement_monthly_cost;
+  const hours=el.querySelector(".net");
+  hours.textContent=net.toFixed(2);
+  hours.classList.toggle("negative",net<0);
+  el.querySelector(".rate").textContent=rate===null?"N/A":"$"+rate.toFixed(2);
+  const pill=el.querySelector(".pill");
+  pill.className="pill "+verdict.toLowerCase();
+  pill.textContent=verdict;
+  pill.title=reasons[verdict];
+  el.querySelector(".reason").textContent=verdict;
+  el.querySelector(".why").textContent=reasons[verdict];
+  el.setAttribute("aria-label",row.tool_name||"New tool");
+  return row;
+}
+function update(){
+  const rows=Array.from(byId("rows").children,readRow);
+  const example=rows.some(r=>r.data_label==="Example Data");
+  const mixed=example && rows.some(r=>r.data_label==="User Data");
+  byId("empty").hidden=rows.length>0;
+  byId("status").hidden=!example;
+  byId("clear").disabled=!example;
+  const notice=example ? (mixed?"Totals include your entries and synthetic Example Data. Clear Examples for your totals.":"Synthetic entries for illustration only. These are not actual bills or client results."):"Use one row per seat. Include verification and fixes in rework.";
+  byId("notice").textContent=notice;
+  let current=0, projected=0;
+  const counts={Keep:0,Downgrade:0,Cut:0,Merge:0,Pilot:0};
+  for(const r of rows){
+    current+=cents(r.monthly_cost);
+    projected+=cents(r.projected_monthly_cost);
+    counts[r.verdict]+=1;
+  }
+  const savings=current-projected;
+  const totals={current_monthly_spend:current/100,projected_keep_spend:projected/100,net_monthly_savings:savings/100,annualized_savings:savings*12/100,count_by_verdict:counts};
+  byId("current").textContent=money(current/100);
+  byId("projected").textContent=money(projected/100);
+  byId("savings").textContent=money(savings/100);
+  byId("annual").textContent=money(savings*12/100);
+  byId("savings").style.color=savings<0?colors.Cut:colors.Keep;
+  byId("segments").replaceChildren();
+  byId("counts").replaceChildren();
+  for(const [v,count] of Object.entries(counts)){
+    if(count){
+      const segment=document.createElement("span");
+      segment.style.flex=count;
+      segment.style.background=colors[v];
+      byId("segments").append(segment);
+    }
+    const label=document.createElement("span");
+    label.textContent=v;
+    const value=document.createElement("b");
+    value.textContent=count;
+    value.style.color=colors[v];
+    label.append(value);
+    byId("counts").append(label);
+  }
+  audit={currency:"USD",notice,totals,rows};
+}
+function clearExamples(){
+  if(changedExamples && byId("rows").querySelector('[data-example="yes"]') && !confirm("Discard edits to example rows? Rows added with Add Tool will stay.")) return false;
+  for(const el of byId("rows").querySelectorAll('[data-example="yes"]')) el.remove();
+  changedExamples=false;
+  update();
+  return true;
+}
+function resetExamples(){
+  if(clearExamples()){
+    examples.forEach(addRow);
+    update();
+  }
+}
+function download(ext,content,mime){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([content],{type:mime+";charset=utf-8"}));
+  a.download="stack-audit."+ext;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function quote(value){
+  let str=String(value??"");
+  if(typeof value==="string" && /^\s*[=+@-]/.test(str)) str="'"+str;
+  return '"'+str.replaceAll('"','""')+'"';
+}
+byId("csv").onclick=()=>{
+  const fields=Object.keys(audit.rows[0]||{...examples[0],projected_monthly_cost:0});
+  const lines=[fields.join(","),...audit.rows.map(row=>fields.map(f=>quote(row[f])).join(","))];
+  download("csv",lines.join("\r\n"),"text/csv");
+};
+byId("json").onclick=()=>download("json",JSON.stringify(audit,null,2),"application/json");
+byId("clear").onclick=clearExamples;
+byId("reset").onclick=resetExamples;
+byId("add").onclick=()=>{
+  const el=addRow();
+  update();
+  el.querySelector("input").focus();
+};
+byId("help").onclick=()=>byId("guide").showModal();
+byId("close").onclick=()=>byId("guide").close();
+byId("print").onclick=()=>window.print();
+window.addEventListener("beforeprint",()=>{
+  const report=byId("report");
+  report.textContent=audit.notice;
+  const table=document.createElement("table");
+  const head=table.createTHead().insertRow();
+  for(const field of ["Tool / category","Cost / mo","Saved h / rework min","Blocker / overlap","Dependency","Net h / wk","Cost / net h","Verdict","Projected / mo","Notes"]){
+    const th=document.createElement("th");
+    th.textContent=field;
+    head.append(th);
+  }
+  const body=table.createTBody();
+  for(const r of audit.rows){
+    const tr=body.insertRow();
+    for(const text of [[r.tool_name,r.category,r.data_label].join("\n"),money(r.monthly_cost),r.weekly_hours_saved+" / "+r.weekly_rework_minutes,r.free_tier_blocker+" / "+r.core_overlap,r.workflow_dependency,r.net_weekly_hours_saved.toFixed(2),r.effective_cost_per_net_hour===null?"N/A":money(r.effective_cost_per_net_hour),r.verdict,money(r.projected_monthly_cost),r.notes]){
+      tr.insertCell().textContent=text;
+    }
+  }
+  report.append(table);
+});
+resetExamples();
+</script>
+</body>
+</html>

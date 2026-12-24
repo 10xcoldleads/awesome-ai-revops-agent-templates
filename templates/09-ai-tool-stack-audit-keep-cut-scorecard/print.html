@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>7-Day AI Tool Stack Audit | ClawRevOps AI | Template 09</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+@page { size: A4; margin: 0; }
+*{box-sizing:border-box}
+body{margin:0;background:#222633;color:#090a0d;font:500 9.6pt/1.42 Manrope,Arial,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.page{width:210mm;height:297mm;box-sizing:border-box;overflow:hidden;position:relative;margin:auto;background:#f6f7f9}
+.page:first-of-type{page-break-after:always}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.day,.folio,.index{font-family:"Space Grotesk",Arial,sans-serif}
+header,footer{background:#090a0d;color:#f6f7f9;padding:0 13mm}
+header{height:46mm;border-top:2mm solid #ffb431;display:flex;flex-direction:column;justify-content:center;position:relative}
+header svg{position:absolute;right:13mm;top:5mm;height:34mm;width:37mm}
+.badge,.folio{font-size:8pt;font-weight:800;letter-spacing:1.5px;color:#38d9e8}
+h1{font-size:28pt;line-height:1.08;letter-spacing:-1.3px;margin:2.5mm 0 2mm}
+h1 span{color:#ffb431}
+header p{font-size:11pt;color:#d0d5df;font-weight:600}
+main{padding:0 13mm}
+section{margin-top:7.5mm}
+h2{font-size:16.5pt;letter-spacing:-.55px;display:flex;align-items:center;gap:3mm;line-height:1.2;margin-bottom:3mm}
+.index{font-size:9pt;font-weight:700;background:#ffb431;display:inline-grid;place-items:center;height:6.6mm;width:8mm;border-radius:1.2mm;letter-spacing:0}
+.stack{display:grid;grid-template-columns:1fr 1fr;gap:2mm 3mm}
+.stack div{background:white;border:1px solid #dde1e7;border-radius:2mm;padding:2.7mm 3.6mm}
+h3{font-size:11.5pt;line-height:1.25;margin-bottom:.9mm;letter-spacing:-.25px}
+.stack p{font-size:9.4pt}
+.step{display:grid;grid-template-columns:29mm 1fr;padding:2.1mm 0;border-bottom:1px solid #d8dde5}
+.step:first-of-type{padding-top:0}
+.step:last-child{padding-bottom:0;border:0}
+.day{font-weight:700;font-size:10pt}
+.note{font-size:9pt;color:#3b4456}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:9pt;line-height:1.26;background:white;font-variant-numeric:tabular-nums}
+th{background:#12141a;color:#f6f7f9;font-size:8.3pt;font-weight:700;padding:2.2mm 2.5mm}
+td{border-bottom:1px solid #d9dee7;padding:1.65mm 2.5mm}
+.pill{display:inline-block;color:#090a0d;text-transform:uppercase;font-size:7.4pt;letter-spacing:.45px;font-weight:800;line-height:5mm;padding:0 2.4mm;border-radius:4mm}
+.keep{background:#74f2cd}
+.down{background:#ffb431}
+.cut{background:#ff9686}
+.merge{background:#38d9e8}
+.pilot{background:#c1dce5}
+.rules{margin-top:2.5mm}
+.rules th:first-child{width:32mm}
+.rules th:last-child{width:69mm}
+.formula{font-size:9pt;background:#12141a;color:#f6f7f9;border-left:1.4mm solid #ffb431;margin-top:3mm;padding:2.4mm 3.5mm}
+.formula b{color:#74f2cd}
+footer{position:absolute;bottom:0;left:0;right:0;height:14mm;display:flex;align-items:center;justify-content:space-between;font-size:8.5pt;font-weight:700}
+.folio{font-size:8.5pt;letter-spacing:1px}
+footer a{color:inherit;text-decoration:none}
+footer a:first-child{color:#ffb431}
+.sheet header{height:32mm}
+.sheet h1{font-size:24pt;margin:2mm 0 0}
+.sheet header .folio{position:absolute;right:13mm;bottom:7mm;color:#ffb431}
+.sheet section{margin-top:6mm}
+.sheet h2{margin-bottom:2mm}
+.owner{display:flex;gap:6mm;margin-top:6mm}
+.owner div{flex:1;display:flex;align-items:end;gap:2mm;font-size:9pt;font-weight:800}
+.line{display:inline-block;flex:1;border-bottom:1px solid #858e9d;height:5mm}
+.sheet table{margin-top:3mm;table-layout:fixed;font-size:8.5pt}
+.sheet th,.sheet td{padding:1.6mm .9mm;text-align:center}
+.sheet th{font-size:8pt}
+.sheet td:first-child,.sheet th:first-child{text-align:left;padding-left:2.1mm}
+.sheet th:first-child{width:22%}
+.sheet th:nth-child(2){width:8%}
+.sheet th:nth-child(3),.sheet th:nth-child(4),.sheet th:nth-child(5){width:8%}
+.sheet th:nth-child(4){width:9%}
+.sheet th:nth-child(6){width:10%}
+.sheet th:nth-child(7){width:9%}
+.sheet th:nth-child(8){width:11%}
+.sheet td:first-child{font-weight:700}
+.blank td{height:10.6mm;border:1px solid #bdc5d1}
+.sheet .pill{font-size:7pt;padding:0 1.8mm}
+.sign{padding:3.5mm 4mm 4mm;background:white;border:1px solid #bac2ce;border-top:1.1mm solid #ffb431;border-radius:1.5mm}
+.sign h2{font-size:14pt}
+.sign .owner{margin-top:3.1mm}
+.sign .owner div{font-size:8.6pt}
+.sign .note{font-size:8.6pt}
+@media screen{.page{margin:5mm auto}}
+</style>
+</head>
+<body>
+<article class="page">
+<header>
+<div class="badge">CLAWREVOPS AI | TEMPLATE 09</div>
+<h1><span>7-Day</span> AI Tool Stack Audit</h1>
+<p>Keep / Downgrade / Cut Scorecard</p>
+<svg viewBox="0 0 144 132" fill="none" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 89 72 56 138 89 72 122Z" stroke="#34d399" fill="#12141a"/>
+<path d="M6 64 72 31 138 64 72 97Z" stroke="#38d9e8" fill="#12141a"/>
+<path d="M6 39 72 6 138 39 72 72Z" stroke="#ffb431" fill="#ffb431"/>
+<path d="m51 38 14 7 28-14" stroke="#090a0d" stroke-width="5" stroke-linecap="round"/>
+</svg>
+</header>
+<main>
+<section>
+<h2><span class="index">01</span>Real stack architecture</h2>
+<div class="stack">
+<div><h3>GrokBot · Scheduled operations</h3><p>Delegate signed-in browser work. Schedule an export and check that the file arrives on time.</p></div>
+<div><h3>Hermes · Local agent hub</h3><p>Route the file to a specialist agent. Check that the right workflow receives the result.</p></div>
+<div><h3>Codex · Coding and review</h3><p>Change code in the terminal, analyze failures and run an independent quality check.</p></div>
+<div><h3>Local scripts · Extraction and checks</h3><p>Use Playwright or Scrapling to collect fields. Validate and format the output with Python.</p></div>
+</div>
+</section>
+<section>
+<h2><span class="index">02</span>7-day audit protocol</h2>
+<div class="step"><div class="day">Day 0</div><p><b>List every seat.</b> Log the owner, renewal date and monthly cost. Divide annual fees by 12. Pick a recurring task and write down what must pass.</p></div>
+<div class="step"><div class="day">Days 1 to 5</div><p><b>Pause non-core seats or try free.</b> Run matched work. Subtract paid first-pass time from total fallback time through acceptance. Log the difference in hours. Time all paid checks, retries and fixes separately in minutes.</p></div>
+<div class="step"><div class="day">Day 6</div><p><b>Score each seat.</b> Use net weekly hours, the free-tier blocker, proven overlap with your core stack and workflow dependency. Apply the first matching rule.</p></div>
+<div class="step"><div class="day">Day 7</div><p><b>Make the changes.</b> Verify handoffs, cancel redundant seats and log the new bill. Set a 30-day reminder to check invoices and repeat the acceptance test.</p></div>
+</section>
+<section>
+<h2><span class="index">03</span>Decision rules</h2>
+<p class="note">A required task protects a commitment. Mark overlap only if the replacement met the same checks and deadline.</p>
+<table class="rules">
+<thead><tr><th>Verdict</th><th>First match, in order</th><th>Next action</th></tr></thead>
+<tbody>
+<tr><td><span class="pill pilot">Pilot</span></td><td>Dependency is untested.</td><td>Set a test owner and review date.</td></tr>
+<tr><td><span class="pill merge">Merge</span></td><td>A core layer passed the replacement test.</td><td>Move the job and verify the next run.</td></tr>
+<tr><td><span class="pill cut">Cut</span></td><td>Optional task with zero or negative net hours.</td><td>Save needed files and cancel.</td></tr>
+<tr><td><span class="pill keep">Keep</span></td><td>Free hits a hard stop.</td><td>Record the blocked step.</td></tr>
+<tr><td><span class="pill down">Downgrade</span></td><td>Free works as is or with a minor tab switch.</td><td>Switch to free and check delivery.</td></tr>
+</tbody>
+</table>
+<div class="formula"><b>Net hours / week</b> = saved hours minus (rework minutes / 60). Include all verification in rework.<br><b>Cost / net hour</b> = monthly cost × 12 / (net weekly hours × 52). Use N/A for zero or negative hours.</div>
+</section>
+</main>
+<footer><span>ClawRevOps AI &nbsp; / &nbsp; Tool stack audit</span><span class="folio">01 / 02</span></footer>
+</article>
+<article class="page sheet">
+<header>
+<div class="badge">CLAWREVOPS AI | TEMPLATE 09</div>
+<h1>Audit worksheet</h1>
+<div class="folio">02 / 02</div>
+</header>
+<main>
+<div class="owner"><div>Owner<span class="line"></span></div><div>Audit week<span class="line"></span></div><div>Next renewal<span class="line"></span></div></div>
+<section>
+<h2><span class="index">04</span>Seat inventory</h2>
+<p class="note">Use weekly time totals and monthly USD. For blockers, write None, Minor (tab switch) or Hard (stop).<br>Mark core overlap Y or N. For dependency, use R for required, O for optional or U for untested.</p>
+<table class="blank" aria-label="Blank audit worksheet">
+<thead><tr><th>Tool / seat</th><th>$/mo</th><th>Saved<br>h</th><th>Rework<br>min</th><th>Net<br>h</th><th>Free<br>blocker</th><th>Core<br>overlap</th><th>Need<br>R / O / U</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2><span class="index">05</span>Synthetic Example Rows</h2>
+<p class="note"><b>Example Data.</b> All five rows are illustrative. They represent no actual billing or client results.</p>
+<table aria-label="Example Data">
+<thead><tr><th>Example Data</th><th>$/mo</th><th>Saved<br>h</th><th>Rework<br>min</th><th>Net<br>h</th><th>Free<br>blocker</th><th>Core<br>overlap</th><th>Need<br>R / O / U</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Coding &amp; audit CLI</td><td>120</td><td>6.5</td><td>90</td><td>5</td><td>Hard</td><td>N</td><td>R</td><td><span class="pill keep">Keep</span></td></tr>
+<tr><td>General chat pro</td><td>24</td><td>1</td><td>15</td><td>0.75</td><td>Minor</td><td>N</td><td>O</td><td><span class="pill down">Downgrade</span></td></tr>
+<tr><td>Meeting writer</td><td>18</td><td>0.5</td><td>45</td><td>-0.25</td><td>None</td><td>N</td><td>O</td><td><span class="pill cut">Cut</span></td></tr>
+<tr><td>Scheduled scraper</td><td>48</td><td>2.5</td><td>30</td><td>2</td><td>Hard</td><td>Y</td><td>R</td><td><span class="pill merge">Merge</span></td></tr>
+<tr><td>Hermes specialist</td><td>0</td><td>1.5</td><td>30</td><td>1</td><td>None</td><td>N</td><td>U</td><td><span class="pill pilot">Pilot</span></td></tr>
+</tbody>
+</table>
+</section>
+<section class="sign">
+<h2>Day 7 | Cut &amp; monthly savings sign-off</h2>
+<p class="note">Include Keep and Pilot seats plus added replacement costs in the new total. Confirm changes against invoices.</p>
+<div class="owner"><div>Seats cut, moved or downgraded<span class="line"></span></div></div>
+<div class="owner"><div>Before $<span class="line"></span></div><div>New total $<span class="line"></span></div><div>Net saved / mo $<span class="line"></span></div></div>
+<div class="owner"><div>Signed by<span class="line"></span></div><div>30-day review date<span class="line"></span></div></div>
+</section>
+</main>
+<footer>
+<a href="https://github.com/10xcoldleads/awesome-ai-revops-agent-templates?utm_source=leadmagnet&amp;utm_medium=doc&amp;utm_campaign=grokbot&amp;utm_content=t09_stack_audit_pdf_footer">github.com/10xcoldleads/awesome-ai-revops-agent-templates</a>
+<a href="https://www.clawrevops.ai/?utm_source=leadmagnet&amp;utm_medium=doc&amp;utm_campaign=grokbot&amp;utm_content=t09_stack_audit_pdf_footer">www.clawrevops.ai</a>
+</footer>
+</article>
+</body>
+</html>

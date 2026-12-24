@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "title": "7-Day AI Tool Stack Audit (Keep / Downgrade / Cut Scorecard)",
+    "template": "09",
+    "publisher": "ClawRevOps AI",
+    "currency": "USD",
+    "data_label": "Example Data",
+    "example_data_notice": "All tool entries below are synthetic example rows for illustration only.",
+    "billing_notice": "These are not actual bills or client results.",
+    "fields": {
+      "tool_name": "One seat or shared fee per row",
+      "category": "Workflow or stack layer",
+      "monthly_cost": "Original monthly cost in USD",
+      "weekly_hours_saved": "Fallback time through acceptance minus paid first-pass time, in hours",
+      "weekly_rework_minutes": "All paid verification, retries and repairs through acceptance",
+      "free_tier_blocker": ["None", "Minor Tab-Switch", "Hard Stop"],
+      "core_overlap": ["Yes", "No"],
+      "workflow_dependency": ["Required", "Optional", "Untested"],
+      "replacement_monthly_cost": "Added cost after a Downgrade, Cut or Merge, in USD",
+      "notes": "Record evidence, owner, renewal and next action"
+    }
+  },
+  "decision_rules": {
+    "evaluation": "Use the first matching rule in order. Mark overlap Yes only after the core route passes the same checks.",
+    "net_weekly_hours_saved": "weekly_hours_saved minus weekly_rework_minutes / 60",
+    "effective_cost_per_net_hour": "monthly_cost * 12 / (net_weekly_hours_saved * 52), rounded to cents. Null when net hours are zero or negative.",
+    "ordered_rules": [
+      {"verdict": "Pilot", "when": "workflow_dependency is Untested"},
+      {"verdict": "Merge", "when": "core_overlap is Yes"},
+      {"verdict": "Cut", "when": "workflow_dependency is Optional and net_weekly_hours_saved is zero or negative"},
+      {"verdict": "Keep", "when": "free_tier_blocker is Hard Stop"},
+      {"verdict": "Downgrade", "when": "All remaining seats"}
+    ],
+    "projected_keep_spend": "Sum monthly_cost for Keep and Pilot, plus replacement_monthly_cost for all other seats.",
+    "net_monthly_savings": "Current monthly spend minus projected keep spend",
+    "annualized_savings": "Net monthly savings * 12"
+  },
+  "example_rows": [
+    {
+      "data_label": "Example Data",
+      "tool_name": "Coding & audit CLI",
+      "category": "Engineering",
+      "monthly_cost": 120,
+      "weekly_hours_saved": 6.5,
+      "weekly_rework_minutes": 90,
+      "free_tier_blocker": "Hard Stop",
+      "core_overlap": "No",
+      "workflow_dependency": "Required",
+      "replacement_monthly_cost": 0,
+      "notes": "The free run cap stops the required code review before release.",
+      "net_weekly_hours_saved": 5,
+      "effective_cost_per_net_hour": 5.54,
+      "verdict": "Keep"
+    },
+    {
+      "data_label": "Example Data",
+      "tool_name": "General chat pro",
+      "category": "Research",
+      "monthly_cost": 24,
+      "weekly_hours_saved": 1,
+      "weekly_rework_minutes": 15,
+      "free_tier_blocker": "Minor Tab-Switch",
+      "core_overlap": "No",
+      "workflow_dependency": "Optional",
+      "replacement_monthly_cost": 0,
+      "notes": "Free handles four of five tasks directly. Paste the last brief in a separate tab.",
+      "net_weekly_hours_saved": 0.75,
+      "effective_cost_per_net_hour": 7.38,
+      "verdict": "Downgrade"
+    },
+    {
+      "data_label": "Example Data",
+      "tool_name": "Meeting writer",
+      "category": "Writing",
+      "monthly_cost": 18,
+      "weekly_hours_saved": 0.5,
+      "weekly_rework_minutes": 45,
+      "free_tier_blocker": "None",
+      "core_overlap": "No",
+      "workflow_dependency": "Optional",
+      "replacement_monthly_cost": 0,
+      "notes": "Correcting names and action owners takes longer than drafting the optional recap.",
+      "net_weekly_hours_saved": -0.25,
+      "effective_cost_per_net_hour": null,
+      "verdict": "Cut"
+    },
+    {
+      "data_label": "Example Data",
+      "tool_name": "Scheduled scraper",
+      "category": "Automation",
+      "monthly_cost": 48,
+      "weekly_hours_saved": 2.5,
+      "weekly_rework_minutes": 30,
+      "free_tier_blocker": "Hard Stop",
+      "core_overlap": "Yes",
+      "workflow_dependency": "Required",
+      "replacement_monthly_cost": 0,
+      "notes": "GrokBot schedules Playwright and Scrapling. The replacement file passed field and deadline checks.",
+      "net_weekly_hours_saved": 2,
+      "effective_cost_per_net_hour": 5.54,
+      "verdict": "Merge"
+    },
+    {
+      "data_label": "Example Data",
+      "tool_name": "Hermes specialist",
+      "category": "Agent runtime",
+      "monthly_cost": 0,
+      "weekly_hours_saved": 1.5,
+      "weekly_rework_minutes": 30,
+      "free_tier_blocker": "None",
+      "core_overlap": "No",
+      "workflow_dependency": "Untested",
+      "replacement_monthly_cost": 0,
+      "notes": "Finish the 14-day staging test and verify routing before paying for infrastructure.",
+      "net_weekly_hours_saved": 1,
+      "effective_cost_per_net_hour": 0,
+      "verdict": "Pilot"
+    }
+  ]
+}
