@@ -30,6 +30,7 @@ Every template in this repository follows three operator rules:
 | 05 | **YouTube AIO Transcript Checklist** | Turning short screen-recorded demos into Google AI Overview citations | Low | No | [`templates/05-youtube-aio-transcript-checklist.md`](templates/05-youtube-aio-transcript-checklist.md) |
 | 06 | **Podcast Guest Booking Rubric** | Qualifying B2B shows and building show-notes barnacles for permanent citations | Low | Yes (pitch approval) | [`templates/06-podcast-guest-booking-rubric.md`](templates/06-podcast-guest-booking-rubric.md) |
 | 07 | **30-Day Parasite SEO Cadence** | Weekly publishing sprint matched to live 2026 SERP host win rates | Low | Yes (live publishing) | [`templates/07-30-day-parasite-seo-cadence.md`](templates/07-30-day-parasite-seo-cadence.md) |
+| 08 | **AI Agent Approval, Exception & Dead-Man Alert Test Pack** | Staging stop-tests for conflicting records, missed heartbeats, revoked approvals, and refund reminders | Low | Yes (pass/fail sign-off) | [`templates/08-ai-agent-approval-exception-dead-man-test-pack/README.md`](templates/08-ai-agent-approval-exception-dead-man-test-pack/README.md) plus `test-cases.json`, `checklist.html`, and `ai-agent-test-pack.pdf` |
 
 ---
 
@@ -74,15 +75,15 @@ Ready to move from open-source specs to hosted agents, community workflows, or d
 
 | System / Offer | What It Does | Current Pricing / Access | Link |
 | --- | --- | --- | --- |
-| **Agent Factory** | Hosted AI Chief of Staff & no-code agent templates | $19.84/mo or $190/yr | [factory.clawrevops.ai](https://factory.clawrevops.ai/) |
-| **AI Villains Community (Skool)** | Weekly workshops, live agent builds, and operator library | $94/mo or $871/yr | [skool.com/ai-villains-2043/about](https://www.skool.com/ai-villains-2043/about) |
+| **Agent Factory** | Hosted AI Chief of Staff & no-code agent templates | $19.84/month or $190/year | [factory.clawrevops.ai](https://factory.clawrevops.ai/) |
+| **AI Villains Community (Skool)** | Weekly workshops, live agent builds, and operator library | $94/month or $871/year (cancel anytime, no trial) | [skool.com/ai-villains-2043/about](https://www.skool.com/ai-villains-2043/about) |
 | **Guerilla Marketing AI Ninjas** | Read-only WhatsApp, Skool, and FB/IG lead capture agents | $497 one-time (or inside AI Villains) | [clawrevops.ai/ninjas](https://www.clawrevops.ai/ninjas) |
-| **AEO Strategy Pillar** | Full B2B Answer Engine Optimization & citation framework | Free resource hub | [clawrevops.ai/resources/aeo-strategy](https://www.clawrevops.ai/resources/aeo-strategy) |
-| **Custom GrokBot Builds** | Bespoke production AI agents for sales, inbox, and ops | Custom ($1,000 deposit / $4,000 upfront / $5,000 / $750/mo) | [grok.clawrevops.ai](https://grok.clawrevops.ai/) |
+| **AEO Strategy Pillar** | Full B2B Answer Engine Optimization & citation framework | Open resource hub | [clawrevops.ai/resources/aeo-strategy](https://www.clawrevops.ai/resources/aeo-strategy) |
+| **Custom GrokBot Builds** | Bespoke production AI agents for sales, inbox, and ops | $4,000 buy now / $5,000 scoped / management from $750/month starting 30 days after checkout | [grok.clawrevops.ai](https://grok.clawrevops.ai/) |
 | **Podbutt** | Done-for-you B2B podcast production & guest booking crew | Custom DFY crew | [podbutt.clawrevops.ai](https://podbutt.clawrevops.ai/) |
-| **VIP AI Agent Accelerator** | 4-day executive build sprint in Da Nang, Vietnam | $15,000 / $12,750 upfront / $497 deposit | [vipvn.clawrevops.ai](https://vipvn.clawrevops.ai/) |
+| **VIP AI Agent Accelerator** | 4-day executive build sprint in Da Nang, Vietnam | $15,000 standard / $12,750 upfront (non-refundable) | [vipvn.clawrevops.ai](https://vipvn.clawrevops.ai/) |
 
-*Note on VIP Vietnam travel: Consult your CPA or tax advisor regarding eligibility and documentation for business travel deductions. Results vary by implementation; any client case study outcomes depend on execution, offer, and market (Yours will vary.).*
+*Note on VIP Vietnam travel: Consult your CPA or tax advisor regarding eligibility and documentation for business travel deductions. Results vary by implementation; any client case study outcomes depend on execution, offer, and market. Yours will vary.*
 
 ---
 
