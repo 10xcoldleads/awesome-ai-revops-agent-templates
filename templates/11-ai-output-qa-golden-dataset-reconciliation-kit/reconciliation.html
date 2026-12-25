@@ -246,8 +246,8 @@ footer p{display:none}
 <footer class="wrap flex">
 <p>Edits stay in this tab. Export your work before closing or reloading.</p>
 <div class="tools">
-<a href="https://github.com/10xcoldleads/awesome-ai-revops-agent-templates?utm_source=leadmagnet&amp;utm_medium=doc&amp;utm_campaign=grokbot&amp;utm_content=t11_qa_kit_html_footer">GitHub templates <svg><use href="#arrow"/></svg></a>
-<a href="https://www.clawrevops.ai/?utm_source=leadmagnet&amp;utm_medium=doc&amp;utm_campaign=grokbot&amp;utm_content=t11_qa_kit_html_footer">ClawRevOps AI <svg><use href="#arrow"/></svg></a>
+<a href="https://github.com/10xcoldleads/awesome-ai-revops-agent-templates?utm_source=leadmagnet&amp;utm_medium=doc&amp;utm_campaign=grokbot&amp;utm_content=t11_qa_kit_html_footer" target="_blank" rel="noopener noreferrer">GitHub templates <svg><use href="#arrow"/></svg></a>
+<a href="https://www.clawrevops.ai/?utm_source=leadmagnet&amp;utm_medium=doc&amp;utm_campaign=grokbot&amp;utm_content=t11_qa_kit_html_footer" target="_blank" rel="noopener noreferrer">ClawRevOps AI <svg><use href="#arrow"/></svg></a>
 </div>
 </footer>
 <dialog id="guide" aria-labelledby="guideTitle">
@@ -367,14 +367,14 @@ footer p{display:none}
 <article class="entry">
 <div class="grid">
 <div class="name cell"><span>Check name and criterion</span>
-<input class="plain" name="check_name" aria-label="Check name" placeholder="Check name">
-<div class="kind"><input class="plain cat" name="check_type" aria-label="Criterion" placeholder="Criterion"><small>Example Data</small></div></div>
-<label class="cell method"><span>Independent method</span><select name="independent_method" aria-label="Independent method"><option>Golden dataset</option><option>Second-model review</option></select></label>
-<label class="cell"><span>Rubric weight</span><input type="number" min="1" step="1" value="1" required name="rubric_weight" aria-label="Rubric weight" title="Positive whole points for review priority"></label>
-<label class="cell"><span>Worker status</span><select name="worker_status" aria-label="Worker status"><option>Untested</option><option>Pass</option><option>Fail</option></select></label>
-<label class="cell"><span>Independent check status</span><select name="independent_check_status" aria-label="Independent check status"><option>Untested</option><option>Pass</option><option>Fail</option></select></label>
-<label class="cell"><span>Discrepancy severity</span><select name="discrepancy_severity" aria-label="Discrepancy severity"><option>None</option><option>Minor</option><option>Major</option><option>Critical</option></select></label>
-<label class="cell"><span>Human gate</span><select name="human_gate_required" aria-label="Human gate"><option>No</option><option>Yes</option></select></label>
+<input class="plain" name="check_name" autocomplete="off" aria-label="Check name" placeholder="Check name">
+<div class="kind"><input class="plain cat" name="check_type" autocomplete="off" aria-label="Criterion" placeholder="Criterion"><small>Example Data</small></div></div>
+<label class="cell method"><span>Independent method</span><select name="independent_method" autocomplete="off" aria-label="Independent method"><option>Golden dataset</option><option>Second-model review</option></select></label>
+<label class="cell"><span>Rubric weight</span><input type="number" min="1" step="1" value="1" required name="rubric_weight" autocomplete="off" aria-label="Rubric weight" title="Positive whole points for review priority"></label>
+<label class="cell"><span>Worker status</span><select name="worker_status" autocomplete="off" aria-label="Worker status"><option>Untested</option><option>Pass</option><option>Fail</option></select></label>
+<label class="cell"><span>Independent check status</span><select name="independent_check_status" autocomplete="off" aria-label="Independent check status"><option>Untested</option><option>Pass</option><option>Fail</option></select></label>
+<label class="cell"><span>Discrepancy severity</span><select name="discrepancy_severity" autocomplete="off" aria-label="Discrepancy severity"><option>None</option><option>Minor</option><option>Major</option><option>Critical</option></select></label>
+<label class="cell"><span>Human gate</span><select name="human_gate_required" autocomplete="off" aria-label="Human gate"><option>No</option><option>Yes</option></select></label>
 <div class="cell verdict"><span>Verdict</span><output class="pill"></output></div>
 <div class="actions">
 <button class="icon toggle" title="Notes, discrepancy type and signoff" aria-label="Notes, discrepancy type and signoff" aria-expanded="false"><svg><use href="#note"/></svg></button>
@@ -383,8 +383,8 @@ footer p{display:none}
 </div>
 <div class="detail" hidden>
 <div><strong class="reason"></strong><p class="why"></p></div>
-<label><span>Discrepancy type</span><select name="discrepancy_type" aria-label="Discrepancy type"><option>None</option><option>Missing item</option><option>Wrong value</option><option>Unsupported claim</option><option>Format or schema mismatch</option><option>Scope drift</option></select></label>
-<label>Notes and signoff<textarea name="notes" placeholder="Pass condition, version, expected vs observed, evidence, owner, reviewer, date and decision"></textarea></label>
+<label><span>Discrepancy type</span><select name="discrepancy_type" autocomplete="off" aria-label="Discrepancy type"><option>None</option><option>Missing item</option><option>Wrong value</option><option>Unsupported claim</option><option>Format or schema mismatch</option><option>Scope drift</option></select></label>
+<label>Notes and signoff<textarea name="notes" autocomplete="off" placeholder="Pass condition, version, expected vs observed, evidence, owner, reviewer, date and decision"></textarea></label>
 </div>
 </article>
 </template>
@@ -401,7 +401,9 @@ for(const rule of rules){
   item.append(name,rule.when+" "+rule.action);
   byId("rules").append(item);
 }
-let audit, changedExamples=false;
+const storageKey="clawrevops-t11-qa-kit";
+const loadToken=String(Date.now())+"-"+Math.random().toString(36).slice(2);
+let audit, changedExamples=false, controlSeq=0, restoring=false;
 function decide(row){
   const {worker_status:worker,independent_check_status:check,discrepancy_severity:severity}=row;
   if(worker==="Untested" || check==="Untested") return rules[0];
@@ -410,14 +412,37 @@ function decide(row){
   if(row.human_gate_required==="Yes" || severity==="Minor") return rules[3];
   return rules[4];
 }
+function fieldKey(field){
+  return field.dataset.field || field.name;
+}
+function hardenField(field){
+  const key=fieldKey(field);
+  field.dataset.field=key;
+  field.setAttribute("autocomplete","off");
+  field.setAttribute("name", key+"_"+loadToken+"_"+(++controlSeq));
+}
+function fillRow(el, data){
+  if(!data) return;
+  for(const field of el.querySelectorAll("[data-field]")){
+    const key=field.dataset.field;
+    if(data[key]!=null) field.value=data[key];
+  }
+}
 function addRow(data){
   const el=byId("rowTemplate").content.firstElementChild.cloneNode(true);
-  el.dataset.example=data?"yes":"no";
-  el.querySelector("small").hidden=!data;
-  for(const field of el.querySelectorAll("[name]")){
-    if(data) field.value=data[field.name];
+  el.dataset.example=data && data.data_label!=="User Data"?"yes":"no";
+  if(data && data.data_label==="User Data") el.dataset.example="no";
+  if(!data) el.dataset.example="no";
+  el.querySelector("small").hidden=el.dataset.example!=="yes";
+  for(const field of el.querySelectorAll("input,select,textarea")) hardenField(field);
+  fillRow(el, data);
+  for(const field of el.querySelectorAll("[data-field]")){
     field.addEventListener("input",()=>{
-      if(data) changedExamples=true;
+      if(el.dataset.example==="yes") changedExamples=true;
+      update();
+    });
+    field.addEventListener("change",()=>{
+      if(el.dataset.example==="yes") changedExamples=true;
       update();
     });
   }
@@ -438,8 +463,8 @@ function addRow(data){
 }
 function readRow(el){
   const row={data_label:el.dataset.example==="yes"?"Example Data":"User Data"};
-  for(const field of el.querySelectorAll("[name]")){
-    row[field.name]=field.type==="number"?field.valueAsNumber:field.value;
+  for(const field of el.querySelectorAll("[data-field]")){
+    row[field.dataset.field]=field.type==="number"?field.valueAsNumber:field.value;
   }
   const rule=decide(row);
   row.verdict=rule.verdict;
@@ -452,6 +477,17 @@ function readRow(el){
   el.querySelector(".why").textContent=pill.title;
   el.setAttribute("aria-label",row.check_name||"New check");
   return row;
+}
+function persist(){
+  if(restoring) return;
+  const rows=Array.from(byId("rows").children, el=>{
+    const row={data_label:el.dataset.example==="yes"?"Example Data":"User Data"};
+    for(const field of el.querySelectorAll("[data-field]")) row[field.dataset.field]=field.value;
+    return row;
+  });
+  try{
+    sessionStorage.setItem(storageKey, JSON.stringify({changedExamples:examplesDirty(), rows}));
+  }catch(err){}
 }
 function update(){
   const rows=Array.from(byId("rows").children,readRow);
@@ -478,8 +514,24 @@ function update(){
     }
   }
   audit={template:"11",notice,totals:{...totals,count_by_verdict:counts},rows};
+  persist();
+}
+function syncFromDom(){
+  update();
+  return audit;
+}
+function examplesDirty(){
+  const els=Array.from(byId("rows").children).filter(el=>el.dataset.example==="yes");
+  if(!els.length) return false;
+  if(els.length!==examples.length) return true;
+  return els.some((el,i)=>Array.from(el.querySelectorAll("[data-field]")).some(field=>{
+    const key=field.dataset.field;
+    return key in examples[i] && String(examples[i][key])!==String(field.value);
+  }));
 }
 function clearExamples(){
+  syncFromDom();
+  changedExamples=examplesDirty();
   if(changedExamples && byId("rows").querySelector('[data-example="yes"]') && !confirm("Discard edits to example rows? Rows added with Add Check will stay.")) return false;
   for(const el of byId("rows").querySelectorAll('[data-example="yes"]')) el.remove();
   changedExamples=false;
@@ -506,32 +558,25 @@ function quote(value){
   if(typeof value==="string" && /^\s*[=+@-]/.test(str)) str="'"+str;
   return '"'+str.replaceAll('"','""')+'"';
 }
-
+function firstInvalidWeight(){
+  return Array.from(byId("rows").querySelectorAll('[data-field="rubric_weight"]')).find(input=>{
+    const raw=String(input.value??"").trim();
+    const n=Number(raw);
+    return raw==="" || !Number.isFinite(n) || !Number.isInteger(n) || n<1 || !input.checkValidity();
+  }) || null;
+}
 function validWeights(){
-  const invalid=byId("rows").querySelector("input:invalid");
+  const invalid=firstInvalidWeight();
   return !invalid || invalid.reportValidity();
 }
-byId("csv").onclick=()=>{
-  if(!validWeights()) return;
-  const fields=Object.keys(examples[0]);
-  const lines=[fields.join(","),...audit.rows.map(row=>fields.map(f=>quote(row[f])).join(","))];
-  download("csv",lines.join("\r\n"),"text/csv");
-};
-byId("json").onclick=()=>{
-  if(validWeights()) download("json",JSON.stringify(audit,null,2),"application/json");
-};
-byId("clear").onclick=clearExamples;
-byId("reset").onclick=resetExamples;
-byId("add").onclick=()=>{
-  const el=addRow();
-  update();
-  el.querySelector("input").focus();
-};
-byId("help").onclick=()=>byId("guide").showModal();
-byId("close").onclick=()=>byId("guide").close();
-byId("print").onclick=()=>{if(validWeights()) window.print();};
-window.addEventListener("beforeprint",()=>{
+function renderPrintReport(){
+  syncFromDom();
   const report=byId("report");
+  report.replaceChildren();
+  if(firstInvalidWeight()){
+    report.textContent="Correct every rubric weight before printing. Each weight must be a positive whole number.";
+    return;
+  }
   report.textContent=audit.notice;
   const table=document.createElement("table");
   const head=table.createTHead().insertRow();
@@ -551,8 +596,80 @@ window.addEventListener("beforeprint",()=>{
     }
   }
   report.append(table);
+}
+function cameFromHistory(){
+  const nav=performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  return !!(nav && nav.type==="back_forward");
+}
+function loadSaved(){
+  try{
+    const saved=JSON.parse(sessionStorage.getItem(storageKey)||"null");
+    return saved && Array.isArray(saved.rows) ? saved : null;
+  }catch(err){
+    return null;
+  }
+}
+function restoreSaved(saved){
+  restoring=true;
+  byId("rows").replaceChildren();
+  controlSeq=0;
+  for(const row of saved.rows) addRow(row);
+  restoring=false;
+  changedExamples=examplesDirty();
+  update();
+}
+function boot(){
+  const saved=cameFromHistory() ? loadSaved() : null;
+  if(saved) restoreSaved(saved);
+  else {
+    resetExamples();
+  }
+}
+function reapplyHistoryState(){
+  if(!cameFromHistory()) return;
+  const saved=loadSaved();
+  if(saved) restoreSaved(saved);
+  else syncFromDom();
+}
+byId("csv").onclick=()=>{
+  syncFromDom();
+  if(!validWeights()) return;
+  const fields=Object.keys(examples[0]);
+  const lines=[fields.join(","),...audit.rows.map(row=>fields.map(f=>quote(row[f])).join(","))];
+  download("csv",lines.join("\r\n"),"text/csv");
+};
+byId("json").onclick=()=>{
+  syncFromDom();
+  if(validWeights()) download("json",JSON.stringify(audit,null,2),"application/json");
+};
+byId("clear").onclick=clearExamples;
+byId("reset").onclick=resetExamples;
+byId("add").onclick=()=>{
+  const el=addRow();
+  update();
+  el.querySelector("input").focus();
+};
+byId("help").onclick=()=>byId("guide").showModal();
+byId("close").onclick=()=>byId("guide").close();
+byId("print").onclick=()=>{
+  syncFromDom();
+  if(validWeights()) window.print();
+};
+window.addEventListener("beforeprint", renderPrintReport);
+window.addEventListener("pagehide", persist);
+window.addEventListener("pageshow", event=>{
+  if(event.persisted){
+    syncFromDom();
+    return;
+  }
+  reapplyHistoryState();
 });
-resetExamples();
+window.addEventListener("load", ()=>{
+  reapplyHistoryState();
+  setTimeout(reapplyHistoryState, 0);
+  setTimeout(reapplyHistoryState, 50);
+});
+boot();
 </script>
 </body>
 </html>
