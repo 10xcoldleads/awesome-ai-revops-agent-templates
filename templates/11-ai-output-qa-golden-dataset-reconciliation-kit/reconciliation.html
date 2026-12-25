@@ -401,9 +401,10 @@ for(const rule of rules){
   item.append(name,rule.when+" "+rule.action);
   byId("rules").append(item);
 }
-const storageKey="clawrevops-t11-qa-kit";
+const storagePrefix="clawrevops-t11-qa-kit:";
 const loadToken=String(Date.now())+"-"+Math.random().toString(36).slice(2);
 let audit, changedExamples=false, controlSeq=0, restoring=false;
+let historyEntryId=null, historyStateReady=false;
 function decide(row){
   const {worker_status:worker,independent_check_status:check,discrepancy_severity:severity}=row;
   if(worker==="Untested" || check==="Untested") return rules[0];
@@ -433,6 +434,8 @@ function addRow(data){
   el.dataset.example=data && data.data_label!=="User Data"?"yes":"no";
   if(data && data.data_label==="User Data") el.dataset.example="no";
   if(!data) el.dataset.example="no";
+  if(el.dataset.example==="yes") el.dataset.exampleKey=data.example_key || data.check_name || "";
+  else delete el.dataset.exampleKey;
   el.querySelector("small").hidden=el.dataset.example!=="yes";
   for(const field of el.querySelectorAll("input,select,textarea")) hardenField(field);
   fillRow(el, data);
@@ -478,15 +481,28 @@ function readRow(el){
   el.setAttribute("aria-label",row.check_name||"New check");
   return row;
 }
+function ensureHistoryEntry(){
+  try{
+    const existing=history.state && history.state.t11EntryId;
+    const entryId=existing || loadToken;
+    history.replaceState({t11EntryId:entryId}, "", location.href);
+    historyEntryId=entryId;
+    historyStateReady=true;
+  }catch(err){
+    historyEntryId=null;
+    historyStateReady=false;
+  }
+}
 function persist(){
-  if(restoring) return;
+  if(restoring || !historyStateReady || !historyEntryId) return;
   const rows=Array.from(byId("rows").children, el=>{
     const row={data_label:el.dataset.example==="yes"?"Example Data":"User Data"};
+    if(el.dataset.exampleKey) row.example_key=el.dataset.exampleKey;
     for(const field of el.querySelectorAll("[data-field]")) row[field.dataset.field]=field.value;
     return row;
   });
   try{
-    sessionStorage.setItem(storageKey, JSON.stringify({changedExamples:examplesDirty(), rows}));
+    sessionStorage.setItem(storagePrefix+historyEntryId, JSON.stringify({url:location.href, rows}));
   }catch(err){}
 }
 function update(){
@@ -523,11 +539,14 @@ function syncFromDom(){
 function examplesDirty(){
   const els=Array.from(byId("rows").children).filter(el=>el.dataset.example==="yes");
   if(!els.length) return false;
-  if(els.length!==examples.length) return true;
-  return els.some((el,i)=>Array.from(el.querySelectorAll("[data-field]")).some(field=>{
-    const key=field.dataset.field;
-    return key in examples[i] && String(examples[i][key])!==String(field.value);
-  }));
+  return els.some(el=>{
+    const seed=examples.find(example=>example.check_name===(el.dataset.exampleKey||""));
+    if(!seed) return true;
+    return Array.from(el.querySelectorAll("[data-field]")).some(field=>{
+      const key=field.dataset.field;
+      return key in seed && String(seed[key])!==String(field.value);
+    });
+  });
 }
 function clearExamples(){
   syncFromDom();
@@ -602,9 +621,12 @@ function cameFromHistory(){
   return !!(nav && nav.type==="back_forward");
 }
 function loadSaved(){
+  if(!historyStateReady || !historyEntryId) return null;
   try{
-    const saved=JSON.parse(sessionStorage.getItem(storageKey)||"null");
-    return saved && Array.isArray(saved.rows) ? saved : null;
+    const saved=JSON.parse(sessionStorage.getItem(storagePrefix+historyEntryId)||"null");
+    if(!saved || !Array.isArray(saved.rows)) return null;
+    if(saved.url!==location.href) return null;
+    return saved;
   }catch(err){
     return null;
   }
@@ -619,14 +641,14 @@ function restoreSaved(saved){
   update();
 }
 function boot(){
+  ensureHistoryEntry();
   const saved=cameFromHistory() ? loadSaved() : null;
   if(saved) restoreSaved(saved);
-  else {
-    resetExamples();
-  }
+  else resetExamples();
 }
 function reapplyHistoryState(){
   if(!cameFromHistory()) return;
+  ensureHistoryEntry();
   const saved=loadSaved();
   if(saved) restoreSaved(saved);
   else syncFromDom();
