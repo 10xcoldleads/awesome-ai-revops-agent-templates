@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Independent AI Output QA and Golden-Dataset Reconciliation Kit | ClawRevOps AI | Template 11</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+@page { size: A4; margin: 0; }
+*{box-sizing:border-box}
+body{margin:0;background:#222633;color:#090a0d;font:500 9.6pt/1.42 Manrope,Arial,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.page{width:210mm;height:297mm;box-sizing:border-box;overflow:hidden;position:relative;margin:auto;background:#f6f7f9}
+.page:first-of-type{page-break-after:always}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.day,.folio,.index{font-family:"Space Grotesk",Arial,sans-serif}
+header,footer{background:#090a0d;color:#f6f7f9;padding:0 13mm}
+header{height:43mm;border-top:2mm solid #ffb431;display:flex;flex-direction:column;justify-content:center;position:relative}
+header svg{position:absolute;right:13mm;top:4mm;height:34mm;width:37mm}
+.badge,.folio{font-size:8pt;font-weight:800;letter-spacing:1.5px;color:#38d9e8}
+h1{font-size:28pt;line-height:1.08;letter-spacing:-1.3px;margin:2.5mm 0 2mm}
+h1 span{color:#ffb431}
+header p{font-size:11pt;color:#d0d5df;font-weight:600}
+main{padding:0 13mm}
+section{margin-top:7.5mm}
+h2{font-size:16.5pt;letter-spacing:-.55px;display:flex;align-items:center;gap:3mm;line-height:1.2;margin-bottom:3mm}
+.index{font-size:9pt;font-weight:700;background:#ffb431;display:inline-grid;place-items:center;height:6.6mm;width:8mm;border-radius:1.2mm;letter-spacing:0}
+.stack{display:grid;grid-template-columns:1fr 1fr;gap:2mm 3mm}
+.stack div{background:white;border:1px solid #dde1e7;border-radius:2mm;padding:2.7mm 3.6mm}
+h3{font-size:11.5pt;line-height:1.25;margin-bottom:.9mm;letter-spacing:-.25px}
+.stack p{font-size:9.4pt}
+.step{display:grid;grid-template-columns:30mm 1fr;padding:2.2mm 0;border-bottom:1px solid #d8dde5}
+.step:first-of-type{padding-top:0}
+.step:last-child{padding-bottom:0;border:0}
+.day{font-weight:700;font-size:10pt}
+.note{font-size:9pt;color:#3b4456}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:9pt;line-height:1.26;background:white;font-variant-numeric:tabular-nums}
+th{background:#12141a;color:#f6f7f9;font-size:8.3pt;font-weight:700;padding:2.2mm 2.5mm}
+td{border-bottom:1px solid #d9dee7;padding:1.65mm 2.5mm}
+.pill{display:inline-block;color:#090a0d;text-transform:uppercase;font-size:7.4pt;letter-spacing:.45px;font-weight:800;line-height:5mm;padding:0 2.4mm;border-radius:4mm}
+.pass{background:#74f2cd}
+.hold{background:#ffb431}
+.rework{background:#f59e0b}
+.discrepancy{background:#ff9686}
+.pilot{background:#c1dce5}
+.rules th:first-child{width:44mm}
+.rules th:last-child{width:62mm}
+.rules td:first-child{white-space:nowrap}
+.rules td{padding:2mm 2.5mm}
+.example{font-size:9pt;background:#12141a;color:#f6f7f9;border-left:1.4mm solid #ffb431;margin-top:3mm;padding:2.4mm 3.5mm}
+.example b{color:#74f2cd}
+footer{position:absolute;bottom:0;left:0;right:0;height:14mm;display:flex;align-items:center;justify-content:space-between;font-size:8.5pt;font-weight:700}
+.folio{font-size:8.5pt;letter-spacing:1px}
+footer a{color:inherit;text-decoration:none}
+footer a:first-child{color:#ffb431}
+.sheet header .folio{position:absolute;right:13mm;bottom:7mm;color:#ffb431}
+.sheet section{margin-top:5.5mm}
+.sheet h2{margin-bottom:2mm}
+.owner{display:flex;gap:6mm;margin-top:4mm}
+.owner div{flex:1;display:flex;align-items:end;gap:2mm;font-size:9pt;font-weight:800}
+.line{display:inline-block;flex:1;border-bottom:1px solid #858e9d;height:5mm}
+.sheet table{margin-top:3mm;table-layout:fixed;font-size:8.5pt}
+.sheet th,.sheet td{padding:1.6mm .9mm;text-align:center}
+.sheet th{font-size:8pt}
+.sheet td:first-child,.sheet th:first-child{text-align:left;padding-left:2.1mm}
+.sheet th:first-child{width:24%}
+.sheet th:nth-child(2),.sheet th:nth-child(6){width:10%}
+.sheet th:nth-child(3){width:11%}
+.sheet th:nth-child(4),.sheet th:nth-child(5){width:14%}
+.blank td{height:12.3mm;border:1px solid #bdc5d1}
+.sheet header{height:39mm}
+.sheet h1{font-size:22pt;line-height:1.1;margin:2mm 0 0}
+.sign{padding:3.5mm 4mm 4mm;background:white;border:1px solid #bac2ce;border-top:1.1mm solid #ffb431;border-radius:1.5mm}
+.sign h2{font-size:14pt}
+.sign .owner{margin-top:3.4mm}
+.sign .owner div{font-size:8.6pt}
+.sign .note{font-size:8.6pt}
+@media screen{.page{margin:5mm auto}}
+</style>
+</head>
+<body>
+<article class="page">
+<header>
+<div class="badge">CLAWREVOPS AI | TEMPLATE 11</div>
+<h1><span>Independent</span> AI Output QA</h1>
+<p>Golden-Dataset Reconciliation Kit</p>
+<svg viewBox="0 0 144 132" fill="none" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 89 72 56 138 89 72 122Z" stroke="#34d399" fill="#12141a"/>
+<path d="M6 64 72 31 138 64 72 97Z" stroke="#38d9e8" fill="#12141a"/>
+<path d="M6 39 72 6 138 39 72 72Z" stroke="#ffb431" fill="#ffb431"/>
+<path d="m51 38 14 7 28-14" stroke="#090a0d" stroke-width="5" stroke-linecap="round"/>
+</svg>
+</header>
+<main>
+<section>
+
+<h2><span class="index">01</span>Independent QA protocol</h2>
+<div class="step"><div class="day">Set the rubric</div><p>Define the task, pass conditions and human gate before the worker runs. Assign positive whole points to each check. Review higher weights first.</p></div>
+<div class="step"><div class="day">Pick a check</div><p>Freeze known correct answers in a golden dataset or choose a different model that did not produce the output. Keep the worker’s verdict hidden from the reviewer.</p></div>
+<div class="step"><div class="day">Compare</div><p>Save the output and the worker’s status. Check the same version independently against the sources. Log the second status, evidence, difference type and severity.</p></div>
+<div class="step"><div class="day">Sign off</div><p>Apply the first matching rule. Send holds to a human. Log the decision, rerun fixes and add verified answers for failed cases to the next golden dataset.</p></div>
+</section>
+<section>
+<h2><span class="index">02</span>4-layer real stack check matrix</h2>
+<div class="stack">
+<div><h3>Codex · Independent review</h3><p>Independent cross-model audits, acceptance checks, code and diff review.</p></div>
+<div><h3>Hermes · Role boundaries</h3><p>Define specialist role boundaries and handoffs. Keep drafting and review separate.</p></div>
+<div><h3>GrokBot · Scheduled work</h3><p>Run delegated multi-step and scheduled ops. Check the file at its destination.</p></div>
+<div><h3>Local scripts · Evidence</h3><p>Use Python assertions, Playwright browser verification and Scrapling public text extraction.</p></div>
+</div>
+</section>
+<section>
+<h2><span class="index">03</span>Ordered verdict rules</h2>
+<table class="rules">
+<thead><tr><th>Verdict</th><th>First match, in order</th><th>Next action</th></tr></thead>
+<tbody>
+<tr><td><span class="pill pilot">Untested: Pilot</span></td><td>Either status is Untested.</td><td>Name an owner and finish the check.</td></tr>
+<tr><td><span class="pill discrepancy">Fail: Discrepancy</span></td><td>Severity is Major or Critical, or the statuses disagree.</td><td>Trace the difference to the source.</td></tr>
+<tr><td><span class="pill rework">Fail: Rework</span></td><td>Both statuses are Fail.</td><td>Fix the output and rerun both checks.</td></tr>
+<tr><td><span class="pill hold">Hold: Human Gate</span></td><td>Human gate is Yes or severity is Minor.</td><td>Get a human decision before release.</td></tr>
+<tr><td><span class="pill pass">Pass</span></td><td>Both statuses are Pass, severity is None and human gate is No.</td><td>Log the evidence and accept this check.</td></tr>
+
+</tbody>
+</table>
+<div class="example"><b>Example Data · Ledger export.</b> The total matched, but two entries had reversed signs. The worker marked Pass. The reviewer marked Fail for a Major error. Fail: Discrepancy takes priority over the human gate.<br>This synthetic case represents no real bills, accounts, or client outcomes.</div>
+</section>
+</main>
+<footer>
+<a href="https://github.com/10xcoldleads/awesome-ai-revops-agent-templates?utm_source=leadmagnet&amp;utm_medium=doc&amp;utm_campaign=grokbot&amp;utm_content=t11_qa_kit_pdf_footer">github.com/10xcoldleads/awesome-ai-revops-agent-templates</a>
+<a href="https://www.clawrevops.ai/?utm_source=leadmagnet&amp;utm_medium=doc&amp;utm_campaign=grokbot&amp;utm_content=t11_qa_kit_pdf_footer">www.clawrevops.ai</a>
+</footer>
+</article>
+<article class="page sheet">
+<header>
+<div class="badge">CLAWREVOPS AI | TEMPLATE 11</div>
+<h1>Golden-Dataset &amp; Subagent QA<br>Reconciliation Worksheet</h1>
+<div class="folio">02 / 02</div>
+</header>
+<main>
+<div class="owner"><div>Task / run ID<span class="line"></span></div><div>Worker<span class="line"></span></div><div>Owner<span class="line"></span></div></div>
+<div class="owner"><div>Golden dataset version or independent reviewer<span class="line"></span></div></div>
+<section>
+<h2><span class="index">04</span>Acceptance checks</h2>
+<p class="note">Write a pass condition for each output. Assign positive whole points for review priority only. Use Pass, Fail or Untested for both statuses. Mark the human gate Yes or No. Apply the first matching rule on page 1.</p>
+<table class="blank" aria-label="Blank reconciliation worksheet">
+<thead><tr><th>Check / output</th><th>Rubric<br>weight</th><th>Worker<br>status</th><th>Independent<br>check</th><th>Discrepancy<br>severity</th><th>Human<br>gate</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2><span class="index">05</span>Discrepancy log</h2>
+<p class="note">Record a missing item, wrong value, unsupported claim, format or schema mismatch, or scope drift. Use None for no observed difference, Minor for a local correction, Major for a changed result or broken handoff and Critical for a risk of disclosure or irreversible error. Stop use immediately for Critical.</p>
+<div class="owner"><div>Check / type<span class="line"></span></div><div>Evidence location<span class="line"></span></div></div>
+<div class="owner"><div>Expected<span class="line"></span></div><div>Observed<span class="line"></span></div></div>
+</section>
+<section class="sign">
+<h2>Human reviewer signoff</h2>
+<p class="note">Keep every Hold open until a reviewer records a decision. Keep failed and untested outputs out of the handoff.</p>
+<div class="owner"><div>Reviewer name<span class="line"></span></div><div>Date<span class="line"></span></div></div>
+<div class="owner"><div>Check / decision<span class="line"></span></div><div>Signature<span class="line"></span></div></div>
+<div class="owner"><div>Notes / reason<span class="line"></span></div></div>
+<div class="owner"><div>Next check / owner<span class="line"></span></div></div>
+</section>
+</main>
+<footer>
+<a href="https://github.com/10xcoldleads/awesome-ai-revops-agent-templates?utm_source=leadmagnet&amp;utm_medium=doc&amp;utm_campaign=grokbot&amp;utm_content=t11_qa_kit_pdf_footer">github.com/10xcoldleads/awesome-ai-revops-agent-templates</a>
+<a href="https://www.clawrevops.ai/?utm_source=leadmagnet&amp;utm_medium=doc&amp;utm_campaign=grokbot&amp;utm_content=t11_qa_kit_pdf_footer">www.clawrevops.ai</a>
+</footer>
+</article>
+</body>
+</html>

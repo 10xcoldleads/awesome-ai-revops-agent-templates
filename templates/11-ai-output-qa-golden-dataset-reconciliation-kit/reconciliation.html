@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Output QA Reconciliation Scorecard | ClawRevOps AI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#090a0d;font:500 14px/1.5 Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.brand,.metric strong,.num{font-family:"Space Grotesk",Arial,sans-serif}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(94%,1520px);margin:auto}
+header{background:#090a0d;color:#f6f7f9;padding-bottom:26px}
+.flex,.tools,.brand,button,.tag,footer a,.status{display:flex;align-items:center;gap:10px}
+.flex{justify-content:space-between}
+.top{height:60px;border-bottom:1px solid #222633}
+.brand{font-size:19px;font-weight:700;letter-spacing:-.6px}
+.brand svg{color:#ffb431;width:29px;height:29px;stroke-width:2.1}
+.tag{font:700 11px Manrope,Arial,sans-serif;letter-spacing:1.65px;color:#38d9e8;border-left:1px solid #394052;padding-left:18px;margin-left:8px}
+button,a{cursor:pointer}
+button{font:800 13px Manrope,Arial,sans-serif;color:inherit;border:1px solid #d9dce3;background:white;justify-content:center;gap:8px;padding:0 15px;height:39px;border-radius:8px;white-space:nowrap}
+button:hover{background:#edf0f4;border-color:#a9afbc}
+button:disabled{opacity:.45;cursor:default}
+header button{background:#12141a;border-color:#343946}
+header button:hover{background:#222633}
+.quiet,.icon{background:transparent;border-color:transparent;color:#535c6d}
+.icon{padding:0;width:31px;height:33px;border-radius:6px}
+.icon[aria-expanded=true]{background:#090a0d;color:#ffb431}
+#help{padding:0 6px;color:#d5dbe5}
+#help:hover{color:#ffb431}
+.primary,.primary:hover{background:#ffb431;color:#090a0d;border-color:#ffb431}
+.primary:hover{background:#f59e0b}
+.title{padding:19px 0 20px;align-items:flex-end;gap:20px}
+h1{font-size:clamp(32px,3vw,46px);line-height:1.1;letter-spacing:-1.8px}
+h1 span{color:#ffb431}
+.title p{margin-top:8px;color:#b8becc;font-size:14px}
+.title .tools{padding-bottom:3px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr) 1.75fr;background:#12141a;border:1px solid #222633;border-radius:14px;padding:19px 0}
+.metric{padding:0 clamp(16px,1.7vw,28px);border-right:1px solid #2c303e;min-width:0}
+.metric:last-child{border:0}
+.metric p{font-size:13px;font-weight:600;color:#c6cad4}
+.metric strong{display:block;font-size:clamp(26px,2.4vw,38px);line-height:1.15;letter-spacing:-1.2px;overflow-wrap:anywhere;margin-top:9px}
+#pass{color:#74f2cd}
+#hold{color:#ffb431}
+#fail{color:#ff9686}
+#untested{color:#c1dce5}
+#segments{display:flex;height:7px;gap:4px;border-radius:3px;overflow:hidden;background:#222633;margin:13px 0 10px}
+#counts{display:flex;justify-content:space-between;gap:5px;font-weight:600;font-size:11px;color:#c6cad4}
+#counts b{margin-left:4px;font-size:13px}
+.pass{background:#74f2cd}
+.hold{background:#ffb431}
+.rework{background:#f59e0b}
+.discrepancy{background:#ff9686}
+.pilot{background:#c1dce5}
+main{padding-top:22px}
+.panel,dialog{background:white;border-radius:15px;border:1px solid #dee1e7;box-shadow:0 3px 9px #090a0d05}
+.panel{overflow:hidden}
+.bar{padding:16px 22px}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.7px}
+.status{display:inline-flex;border-radius:20px;font-size:11px;color:#734800;font-weight:800;background:#fff3d9;padding:5px 11px;gap:6px}
+.status:before{content:"";background:#f59e0b;border-radius:50%;width:7px;height:7px}
+[hidden]{display:none!important}
+.sub{margin-top:6px;color:#596174;font-size:12.5px}
+.grid{display:grid;grid-template-columns:minmax(208px,2.1fr) 1.64fr .72fr 1fr 1fr .99fr .79fr 1.55fr 66px;align-items:center;column-gap:14px;padding:0 22px}
+.labels{background:#f6f7f9;border-block:1px solid #e2e5eb;min-height:53px;color:#424b5a;font-size:12px;font-weight:800;line-height:1.35}
+.labels small{color:#636c7c;font-weight:600;font-size:11px;display:block}
+.labels>*:nth-child(8),.labels>*:last-child{text-align:center}
+.entry+.entry{border-top:1px solid #e7e9ee}
+.entry .grid{min-height:73px;padding-block:10px}
+.entry:hover{background:#fcfcfd}
+.cell{min-width:0;display:block}
+.cell>span:first-child{display:none}
+input,select,textarea{display:block;width:100%;min-width:0;font:600 13px/1.4 Manrope,Arial,sans-serif;letter-spacing:0;color:#12141a;background:white;border:1px solid #dde1e7;border-radius:7px;height:35px;padding:0 9px;font-variant-numeric:tabular-nums}
+input[type=number]{appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
+select{padding:0 5px;cursor:pointer;font-size:12px}
+input:hover,select:hover,textarea:hover{border-color:#a7afbc}
+:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+input:invalid{border-color:#bb422c}
+input.plain{background:transparent;border:1px solid transparent;padding:0 2px;height:25px;font-size:14px;font-weight:800;margin-left:-3px}
+input.plain:hover{border-color:#d9dce3}
+input.cat{font-size:12px;font-weight:600;color:#525d70;height:22px}
+.kind{display:flex;align-items:center;gap:5px}
+.kind small{font-size:10px;white-space:nowrap;font-weight:700;color:#765100}
+.kind small{padding-right:6px}
+.verdict{text-align:center}
+.pill{display:inline-flex;height:26px;padding:0 11px;align-items:center;border-radius:20px;letter-spacing:.35px;white-space:nowrap;font:800 10.5px Manrope,Arial,sans-serif;text-transform:uppercase}
+.actions{display:flex;justify-content:flex-end;gap:3px}
+.detail{display:grid;grid-template-columns:1fr 1fr 2fr;gap:20px;padding:15px 22px 21px;background:#f6f7f9;font-size:12px;align-items:center}
+.detail label{font-weight:800}
+.detail select,.detail textarea{margin-top:6px}
+textarea{padding:7px 9px;height:85px;resize:vertical}
+#empty{text-align:center;padding:42px 15px;color:#535c6d}
+.hint{display:flex;align-items:center;gap:8px;color:#4a5365;font-size:12px;margin:13px 4px 0}
+footer{padding:16px 0 15px;font-size:12px;color:#586174}
+footer a{color:#323b4c;gap:5px;text-decoration:none;font-weight:800}
+footer a:hover{text-decoration:underline}
+footer svg{width:14px}
+footer .tools{gap:20px}
+dialog{padding:24px;width:min(630px,94vw);max-height:90vh;color:#12141a}
+dialog::backdrop{background:#090a0da8}
+dialog p{margin-top:14px}
+dialog ol{padding-left:20px}
+.printonly{display:none}
+.detail .why{margin-top:4px}
+dialog li{padding-left:4px;margin:10px 0}
+dialog li b{display:block}
+@media(max-width:1360px){
+.grid{padding-inline:16px;column-gap:9px;grid-template-columns:minmax(204px,2fr) minmax(158px,1.6fr) .72fr 1fr 1fr .98fr .78fr 153px 66px}
+.wrap{width:96%}
+}
+@media(max-width:1150px){
+.wrap{width:92%}
+.title,.bar{align-items:flex-start;flex-direction:column;gap:14px}
+.title{padding:22px 0}
+.kpis{grid-template-columns:repeat(5,1fr);row-gap:18px}
+.metric:last-child{grid-column:1/-1;border-top:1px solid #2c303e;padding-top:14px}
+.metric:nth-child(5){border:0}
+.labels{display:none}
+.entry{border-top:1px solid #e7e9ee}
+.entry .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:20px}
+.name,.method,.verdict{grid-column:span 2}
+.actions{grid-column:5;grid-row:1}
+.cell>span:first-child{display:block;color:#535c6d;font-weight:700;font-size:11px;margin-bottom:4px}
+.detail{grid-template-columns:1fr}
+.verdict{text-align:left}
+footer{flex-wrap:wrap}
+}
+@media(max-width:700px){
+.wrap{width:93%}
+.tools{gap:6px;flex-wrap:wrap}
+.top{height:56px}
+.brand{font-size:15px;gap:6px}
+.tag{font-size:9px;letter-spacing:.7px;padding-left:9px;margin-left:2px}
+.brand svg{width:22px}
+button{padding:0 9px;font-size:11px;gap:5px}
+button svg{width:14px}
+#help svg,.title button svg{display:none}
+.title p{font-size:13px}
+.kpis{grid-template-columns:repeat(2,1fr)}
+.metric:nth-child(2){border:0}
+.metric p{font-size:11px}
+.metric strong{font-size:24px}
+#counts{font-size:10px;flex-wrap:wrap}
+.bar{padding:16px}
+.bar .tools{gap:5px}
+h2{font-size:20px}
+.status{font-size:10px}
+.entry .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
+.actions{grid-row:6;grid-column:2}
+.name,.method{grid-column:span 2}
+.verdict{grid-column:1;grid-row:6}
+.metric:nth-child(4){border:0}
+.metric:nth-child(5){grid-column:span 2}
+.pill{font-size:10px;padding-inline:6px}
+.kind{justify-content:space-between}
+select{font-size:11px;padding:0 2px}
+.hint{align-items:flex-start}
+}
+.cell select{max-width:100%}
+@media(max-width:380px){.actions{grid-row:5}.verdict{grid-column:span 2}.brand{font-size:13px}.tag{font-size:8px}}
+@media print{
+@page{size:A4 landscape;margin:9mm}
+body{background:white;font-size:10pt;print-color-adjust:exact}
+.wrap{width:100%}
+header{background:white;color:#090a0d;padding:0}
+.top,.title .tools,.panel,.hint,dialog{display:none}
+h1,h1 span,.title p{color:#090a0d}
+.title{padding:0 0 12px}
+.kpis{display:flex;justify-content:space-between;background:#12141a;color:white;break-inside:avoid;padding:14px 0}
+.metric{padding:0 14px}
+.metric strong{font-size:20px}
+.metric:last-child{border:0;padding-top:0;min-width:24%}
+.printonly{display:block}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:8.4pt;line-height:1.32;margin-top:10px}
+th,td{border:1px solid #c3c9d4;text-align:left;padding:5px;overflow-wrap:anywhere;white-space:pre-wrap}
+tr{break-inside:avoid}
+td:first-child,th:first-child{width:17%}
+td:nth-child(2),th:nth-child(2){width:7%}
+td:nth-child(6),th:nth-child(6){width:6%}
+td:last-child,th:last-child{width:26%}
+th{background:#f6f7f9}
+footer p{display:none}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="layers" viewBox="0 0 24 24"><path d="M2 7 12 2 22 7 12 12Z" fill="currentColor"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+<symbol id="printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></symbol>
+<symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M4 3h16v12l-6 6H4zM14 21v-6h6M8 8h8M8 12h4"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</svg>
+<header><div class="wrap">
+<div class="top flex">
+<div class="brand"><svg><use href="#layers"/></svg>ClawRevOps AI<span class="tag">TEMPLATE 11</span></div>
+<button class="quiet" id="help"><svg><use href="#book"/></svg>Scoring guide</button>
+</div>
+<div class="title flex">
+<div><h1><span>AI Output QA</span> Reconciliation Scorecard</h1><p>Compare the worker’s report with a golden dataset or a second model before accepting the output.</p></div>
+<div class="tools">
+<button id="csv"><svg><use href="#download"/></svg>Export CSV</button>
+<button id="json"><svg><use href="#download"/></svg>Export JSON</button>
+<button id="print"><svg><use href="#printer"/></svg>Print / PDF</button>
+</div>
+</div>
+
+<section class="kpis" aria-label="Review totals" aria-live="polite">
+<div class="metric"><p>Total checks</p><strong id="total"></strong></div>
+<div class="metric"><p>Pass</p><strong id="pass"></strong></div>
+<div class="metric"><p>Hold</p><strong id="hold"></strong></div>
+<div class="metric"><p>Fail</p><strong id="fail"></strong></div>
+<div class="metric"><p>Untested</p><strong id="untested"></strong></div>
+<div class="metric"><p>Failed checks by reason</p><div id="segments" aria-hidden="true"></div><div id="counts"><span>Discrepancy <b id="discrepancy" style="color:#ff9686"></b></span><span>Rework <b id="rework" style="color:#ffb431"></b></span></div></div>
+</section>
+</div></header>
+<main class="wrap">
+<section class="panel" aria-label="Acceptance checks">
+<div class="bar flex">
+<div><div class="tools"><h2>Acceptance checks</h2><span id="status" class="status">Example Data Loaded</span></div>
+<p class="sub" id="notice"></p></div>
+<div class="tools">
+<button class="quiet" id="clear">Clear Examples</button>
+<button id="reset"><svg><use href="#resetIcon"/></svg>Reset Examples</button>
+<button class="primary" id="add"><svg><use href="#plus"/></svg>Add Check</button>
+</div>
+</div>
+
+<div class="grid labels" aria-hidden="true">
+<div>Check / output<small>Criterion</small></div><div>Independent method</div><div>Rubric<small>Weight</small></div><div>Worker<small>Status</small></div><div>Independent<small>Check status</small></div><div>Discrepancy<small>Severity</small></div><div>Human<small>Gate</small></div><div>Verdict</div><div>Actions</div>
+</div>
+<div id="rows"></div>
+<p id="empty" hidden>Add a check to start reviewing your own output.</p>
+</section>
+<p class="hint"><svg><use href="#info"/></svg>Use the notes icon to classify a difference, log the evidence and record human signoff. Weights set review priority only.</p>
+<section class="printonly" id="report"></section>
+</main>
+<footer class="wrap flex">
+<p>Edits stay in this tab. Export your work before closing or reloading.</p>
+<div class="tools">
+<a href="https://github.com/10xcoldleads/awesome-ai-revops-agent-templates?utm_source=leadmagnet&amp;utm_medium=doc&amp;utm_campaign=grokbot&amp;utm_content=t11_qa_kit_html_footer">GitHub templates <svg><use href="#arrow"/></svg></a>
+<a href="https://www.clawrevops.ai/?utm_source=leadmagnet&amp;utm_medium=doc&amp;utm_campaign=grokbot&amp;utm_content=t11_qa_kit_html_footer">ClawRevOps AI <svg><use href="#arrow"/></svg></a>
+</div>
+</footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="flex"><h2 id="guideTitle">Scoring guide</h2><button id="close">Close</button></div>
+
+<p><b>Before the run.</b> Write a pass condition in Notes and set the human gate. Give each criterion positive whole points. Review higher weights first. Weights never change counts or verdicts.</p>
+<p><b>Check the same output independently.</b> Compare by key against a frozen golden dataset, or give a different model the sources, rubric and output without the worker’s verdict. Ask it to cite evidence. Record both statuses separately. Use Untested for missing evidence.</p>
+<p><b>Classify the difference.</b> Open Notes to choose its type. Use None for no observed difference, Minor for a local correction that preserves meaning, Major for a changed result or broken handoff and Critical for risk of disclosure or irreversible error. Stop use immediately for Critical.</p>
+<p><b>Apply the first matching rule in order.</b></p>
+<ol id="rules"></ol>
+<p>Save the reviewer, date, decision and evidence in Notes for every Hold. Keep the original verdict. Rerun failed checks after correction and add verified cases to the next golden dataset.</p>
+</dialog>
+<script type="application/json" id="examples">
+[
+  {
+    "data_label": "Example Data",
+    "check_name": "Ledger export",
+    "check_type": "Accuracy",
+    "independent_method": "Golden dataset",
+    "rubric_weight": 3,
+    "worker_status": "Pass",
+    "independent_check_status": "Fail",
+    "discrepancy_type": "Wrong value",
+    "discrepancy_severity": "Major",
+    "human_gate_required": "Yes",
+    "notes": "The worker matched the total. The frozen ledger shows a debit and a credit with their signs reversed in the export. Compare signed amounts by entry ID.",
+    "verdict": "Fail: Discrepancy"
+  },
+  {
+    "data_label": "Example Data",
+    "check_name": "Subagent copy brief",
+    "check_type": "Scope",
+    "independent_method": "Second-model review",
+    "rubric_weight": 2,
+    "worker_status": "Pass",
+    "independent_check_status": "Pass",
+    "discrepancy_type": "None",
+    "discrepancy_severity": "None",
+    "human_gate_required": "Yes",
+    "notes": "The reviewer traced the audience, action and claims to the source brief. The editor must approve the wording before publication.",
+    "verdict": "Hold: Human Gate"
+  },
+  {
+    "data_label": "Example Data",
+    "check_name": "Field mapping",
+    "check_type": "Schema",
+    "independent_method": "Golden dataset",
+    "rubric_weight": 1,
+    "worker_status": "Fail",
+    "independent_check_status": "Fail",
+    "discrepancy_type": "Format or schema mismatch",
+    "discrepancy_severity": "Minor",
+    "human_gate_required": "No",
+    "notes": "Both checks found Owner_ID where the schema requires owner_id. The reader ignores case, but the exact header check fails. Correct the casing and rerun.",
+    "verdict": "Fail: Rework"
+  },
+  {
+    "data_label": "Example Data",
+    "check_name": "Browser handoff",
+    "check_type": "Delivery",
+    "independent_method": "Golden dataset",
+    "rubric_weight": 2,
+    "worker_status": "Pass",
+    "independent_check_status": "Untested",
+    "discrepancy_type": "None",
+    "discrepancy_severity": "None",
+    "human_gate_required": "No",
+    "notes": "The worker saw a download confirmation. The ops owner still needs to open the destination file as the recipient and compare it with the frozen export.",
+    "verdict": "Untested: Pilot"
+  },
+  {
+    "data_label": "Example Data",
+    "check_name": "Multi-source citations",
+    "check_type": "Attribution",
+    "independent_method": "Second-model review",
+    "rubric_weight": 3,
+    "worker_status": "Pass",
+    "independent_check_status": "Pass",
+    "discrepancy_type": "None",
+    "discrepancy_severity": "None",
+    "human_gate_required": "No",
+    "notes": "The reviewer matched the date to the release notes and the eligibility restriction to the policy text. The summary preserves both qualifications.",
+    "verdict": "Pass"
+  }
+]
+</script>
+<script type="application/json" id="decisions">
+[
+  {
+    "verdict": "Untested: Pilot",
+    "when": "Either status is Untested.",
+    "action": "Name an owner and finish the check."
+  },
+  {
+    "verdict": "Fail: Discrepancy",
+    "when": "Severity is Major or Critical, or the statuses disagree.",
+    "action": "Trace the difference to the source."
+  },
+  {
+    "verdict": "Fail: Rework",
+    "when": "Both statuses are Fail.",
+    "action": "Fix the output and rerun both checks."
+  },
+  {
+    "verdict": "Hold: Human Gate",
+    "when": "Human gate is Yes or severity is Minor.",
+    "action": "Get a human decision before release."
+  },
+  {
+    "verdict": "Pass",
+    "when": "Both statuses are Pass, severity is None and human gate is No.",
+    "action": "Log the evidence and accept this check."
+  }
+]
+</script>
+<template id="rowTemplate">
+<article class="entry">
+<div class="grid">
+<div class="name cell"><span>Check name and criterion</span>
+<input class="plain" name="check_name" aria-label="Check name" placeholder="Check name">
+<div class="kind"><input class="plain cat" name="check_type" aria-label="Criterion" placeholder="Criterion"><small>Example Data</small></div></div>
+<label class="cell method"><span>Independent method</span><select name="independent_method" aria-label="Independent method"><option>Golden dataset</option><option>Second-model review</option></select></label>
+<label class="cell"><span>Rubric weight</span><input type="number" min="1" step="1" value="1" required name="rubric_weight" aria-label="Rubric weight" title="Positive whole points for review priority"></label>
+<label class="cell"><span>Worker status</span><select name="worker_status" aria-label="Worker status"><option>Untested</option><option>Pass</option><option>Fail</option></select></label>
+<label class="cell"><span>Independent check status</span><select name="independent_check_status" aria-label="Independent check status"><option>Untested</option><option>Pass</option><option>Fail</option></select></label>
+<label class="cell"><span>Discrepancy severity</span><select name="discrepancy_severity" aria-label="Discrepancy severity"><option>None</option><option>Minor</option><option>Major</option><option>Critical</option></select></label>
+<label class="cell"><span>Human gate</span><select name="human_gate_required" aria-label="Human gate"><option>No</option><option>Yes</option></select></label>
+<div class="cell verdict"><span>Verdict</span><output class="pill"></output></div>
+<div class="actions">
+<button class="icon toggle" title="Notes, discrepancy type and signoff" aria-label="Notes, discrepancy type and signoff" aria-expanded="false"><svg><use href="#note"/></svg></button>
+<button class="icon remove" title="Remove check" aria-label="Remove check"><svg><use href="#trash"/></svg></button>
+</div>
+</div>
+<div class="detail" hidden>
+<div><strong class="reason"></strong><p class="why"></p></div>
+<label><span>Discrepancy type</span><select name="discrepancy_type" aria-label="Discrepancy type"><option>None</option><option>Missing item</option><option>Wrong value</option><option>Unsupported claim</option><option>Format or schema mismatch</option><option>Scope drift</option></select></label>
+<label>Notes and signoff<textarea name="notes" placeholder="Pass condition, version, expected vs observed, evidence, owner, reviewer, date and decision"></textarea></label>
+</div>
+</article>
+</template>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const examples = JSON.parse(byId("examples").textContent);
+const rules = JSON.parse(byId("decisions").textContent);
+const styles = ["pilot","discrepancy","rework","hold","pass"];
+for(const rule of rules){
+  const item=document.createElement("li");
+  const name=document.createElement("b");
+  name.textContent=rule.verdict;
+  item.append(name,rule.when+" "+rule.action);
+  byId("rules").append(item);
+}
+let audit, changedExamples=false;
+function decide(row){
+  const {worker_status:worker,independent_check_status:check,discrepancy_severity:severity}=row;
+  if(worker==="Untested" || check==="Untested") return rules[0];
+  if(severity==="Major" || severity==="Critical" || worker!==check) return rules[1];
+  if(worker==="Fail" && check==="Fail") return rules[2];
+  if(row.human_gate_required==="Yes" || severity==="Minor") return rules[3];
+  return rules[4];
+}
+function addRow(data){
+  const el=byId("rowTemplate").content.firstElementChild.cloneNode(true);
+  el.dataset.example=data?"yes":"no";
+  el.querySelector("small").hidden=!data;
+  for(const field of el.querySelectorAll("[name]")){
+    if(data) field.value=data[field.name];
+    field.addEventListener("input",()=>{
+      if(data) changedExamples=true;
+      update();
+    });
+  }
+  const toggle=el.querySelector(".toggle");
+  toggle.onclick=()=>{
+    const panel=el.querySelector(".detail");
+    panel.hidden=!panel.hidden;
+    toggle.setAttribute("aria-expanded",String(!panel.hidden));
+    if(!panel.hidden) panel.querySelector("textarea").focus();
+  };
+  el.querySelector(".remove").onclick=()=>{
+    if(!confirm("Remove this check and its notes?")) return;
+    el.remove();
+    update();
+  };
+  byId("rows").append(el);
+  return el;
+}
+function readRow(el){
+  const row={data_label:el.dataset.example==="yes"?"Example Data":"User Data"};
+  for(const field of el.querySelectorAll("[name]")){
+    row[field.name]=field.type==="number"?field.valueAsNumber:field.value;
+  }
+  const rule=decide(row);
+  row.verdict=rule.verdict;
+  const pill=el.querySelector(".pill");
+  pill.className="pill "+styles[rules.indexOf(rule)];
+  pill.textContent=rule.verdict;
+  const warning=row.discrepancy_severity==="Critical"?"Stop use immediately. ":"";
+  pill.title=warning+rule.when+" "+rule.action;
+  el.querySelector(".reason").textContent=rule.verdict;
+  el.querySelector(".why").textContent=pill.title;
+  el.setAttribute("aria-label",row.check_name||"New check");
+  return row;
+}
+function update(){
+  const rows=Array.from(byId("rows").children,readRow);
+  const example=rows.some(r=>r.data_label==="Example Data");
+  const mixed=example && rows.some(r=>r.data_label==="User Data");
+  byId("empty").hidden=rows.length>0;
+  byId("status").hidden=!example;
+  byId("clear").disabled=!example;
+  const notice=example ? (mixed?"Totals include your entries and synthetic Example Data. Clear Examples for your totals.":"All sample rows are synthetic and represent no real bills, accounts, or client outcomes."):"Use one row per criterion. Record the pass condition in Notes before the worker starts.";
+  byId("notice").textContent=notice;
+  const counts=Object.fromEntries(rules.map(r=>[r.verdict,0]));
+  for(const row of rows) counts[row.verdict]+=1;
+  const discrepancy=counts["Fail: Discrepancy"], rework=counts["Fail: Rework"];
+  const totals={total:rows.length,pass:counts.Pass,hold:counts["Hold: Human Gate"],fail:discrepancy+rework,untested:counts["Untested: Pilot"]};
+  for(const [key,value] of Object.entries(totals)) byId(key).textContent=value;
+  byId("segments").replaceChildren();
+  for(const [key,count] of Object.entries({discrepancy,rework})){
+    byId(key).textContent=count;
+    if(count){
+      const segment=document.createElement("span");
+      segment.className=key;
+      segment.style.flex=count;
+      byId("segments").append(segment);
+    }
+  }
+  audit={template:"11",notice,totals:{...totals,count_by_verdict:counts},rows};
+}
+function clearExamples(){
+  if(changedExamples && byId("rows").querySelector('[data-example="yes"]') && !confirm("Discard edits to example rows? Rows added with Add Check will stay.")) return false;
+  for(const el of byId("rows").querySelectorAll('[data-example="yes"]')) el.remove();
+  changedExamples=false;
+  update();
+  return true;
+}
+function resetExamples(){
+  if(clearExamples()){
+    examples.forEach(addRow);
+    update();
+  }
+}
+function download(ext,content,mime){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([content],{type:mime+";charset=utf-8"}));
+  a.download="qa-reconciliation."+ext;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function quote(value){
+  let str=String(value??"");
+  if(typeof value==="string" && /^\s*[=+@-]/.test(str)) str="'"+str;
+  return '"'+str.replaceAll('"','""')+'"';
+}
+
+function validWeights(){
+  const invalid=byId("rows").querySelector("input:invalid");
+  return !invalid || invalid.reportValidity();
+}
+byId("csv").onclick=()=>{
+  if(!validWeights()) return;
+  const fields=Object.keys(examples[0]);
+  const lines=[fields.join(","),...audit.rows.map(row=>fields.map(f=>quote(row[f])).join(","))];
+  download("csv",lines.join("\r\n"),"text/csv");
+};
+byId("json").onclick=()=>{
+  if(validWeights()) download("json",JSON.stringify(audit,null,2),"application/json");
+};
+byId("clear").onclick=clearExamples;
+byId("reset").onclick=resetExamples;
+byId("add").onclick=()=>{
+  const el=addRow();
+  update();
+  el.querySelector("input").focus();
+};
+byId("help").onclick=()=>byId("guide").showModal();
+byId("close").onclick=()=>byId("guide").close();
+byId("print").onclick=()=>{if(validWeights()) window.print();};
+window.addEventListener("beforeprint",()=>{
+  const report=byId("report");
+  report.textContent=audit.notice;
+  const table=document.createElement("table");
+  const head=table.createTHead().insertRow();
+  for(const field of ["Check / criterion","Weight","Method","Worker / independent","Difference / severity","Gate","Verdict","Notes and signoff"]){
+    const th=document.createElement("th");
+    th.textContent=field;
+    head.append(th);
+  }
+  const body=table.createTBody();
+  for(const r of audit.rows){
+    const tr=body.insertRow();
+    const name=[r.check_name,r.check_type,r.data_label].join("\n");
+    const statuses=r.worker_status+" / "+r.independent_check_status;
+    const difference=r.discrepancy_type+" / "+r.discrepancy_severity;
+    for(const text of [name,r.rubric_weight,r.independent_method,statuses,difference,r.human_gate_required,r.verdict,r.notes]){
+      tr.insertCell().textContent=text;
+    }
+  }
+  report.append(table);
+});
+resetExamples();
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "Independent AI Output QA and Golden-Dataset Reconciliation Kit",
+    "template": "11",
+    "publisher": "ClawRevOps AI",
+    "target_folder": "10xcoldleads/awesome-ai-revops-agent-templates/templates/11-ai-output-qa-golden-dataset-reconciliation-kit/",
+    "data_label": "Example Data",
+    "example_data_notice": "All sample rows are synthetic and represent no real bills, accounts, or client outcomes.",
+    "fields": {
+      "data_label": "Example Data for synthetic cases or User Data for checks you add.",
+      "check_name": "Output and acceptance check for this run.",
+      "check_type": "Rubric criterion being tested.",
+      "independent_method": "Golden dataset or Second-model review.",
+      "rubric_weight": "Positive whole points set before the run. Review higher weights first. Weights do not change verdicts or counts.",
+      "worker_status": "Worker's own assessment of this check.",
+      "independent_check_status": "Separate assessment against the same rubric and original sources.",
+      "discrepancy_type": "Kind of difference between expected and observed output. Use None if no difference is known.",
+      "discrepancy_severity": "Impact of the most serious observed difference.",
+      "human_gate_required": ["Yes", "No"],
+      "notes": "Pass condition, reference version, observations, evidence, owner, reviewer, date and decision.",
+      "verdict": "First matching rule, preserved separately from human signoff."
+    }
+  },
+  "rubric": {
+    "data_label": "Example Data",
+    "criteria": [
+      {"criterion": "Accuracy", "weight": 3, "what_passes": "Every entry ID appears once with the expected signed amount."},
+      {"criterion": "Scope", "weight": 2, "what_passes": "The brief names the intended reader, requested action and source for each claim. It makes no extra promises."},
+      {"criterion": "Schema", "weight": 1, "what_passes": "Field names match the reference exactly, including case, and values have the specified types."},
+      {"criterion": "Delivery", "weight": 2, "what_passes": "The recipient can open the expected file at the agreed destination and its contents match the fixture."},
+      {"criterion": "Attribution", "weight": 3, "what_passes": "Each factual claim has a supporting passage in the cited source, with dates and qualifications intact."}
+    ]
+  },
+  "independent_methods": {
+    "Golden dataset": "Freeze independently verified inputs and known correct answers before the run. Compare the actual artifact with the versioned reference by key and field.",
+    "Second-model review": "Use a different model that did not produce the output. Give it the original sources, rubric and output without the worker's verdict. Require a finding and evidence for each criterion."
+  },
+  "status_values": ["Pass", "Fail", "Untested"],
+  "status_definitions": {
+    "Pass": "Evidence meets the pass condition.",
+    "Fail": "Evidence shows a missed requirement.",
+    "Untested": "Evidence is missing or the check is incomplete."
+  },
+  "discrepancy_types": ["None", "Missing item", "Wrong value", "Unsupported claim", "Format or schema mismatch", "Scope drift"],
+  "discrepancy_classes": {
+    "None": "No observed difference. Missing evidence still requires Untested.",
+    "Minor": "A local correction preserves meaning and downstream use.",
+    "Major": "A difference changes meaning, omits a required result or breaks the handoff.",
+    "Critical": "Using the output could expose private data or trigger an irreversible error. Stop use immediately."
+  },
+  "decision_rules": {
+    "evaluation": "Apply the first matching rule in order. Require a human decision on every Hold before release.",
+    "ordered_rules": [
+      {"verdict": "Untested: Pilot", "when": "Either status is Untested.", "action": "Name an owner and finish the check."},
+      {"verdict": "Fail: Discrepancy", "when": "Severity is Major or Critical, or the statuses disagree.", "action": "Trace the difference to the source."},
+      {"verdict": "Fail: Rework", "when": "Both statuses are Fail.", "action": "Fix the output and rerun both checks."},
+      {"verdict": "Hold: Human Gate", "when": "Human gate is Yes or severity is Minor.", "action": "Get a human decision before release."},
+      {"verdict": "Pass", "when": "Both statuses are Pass, severity is None and human gate is No.", "action": "Log the evidence and accept this check."}
+    ]
+  },
+  "example_rows": [
+    {
+      "data_label": "Example Data",
+      "check_name": "Ledger export",
+      "check_type": "Accuracy",
+      "independent_method": "Golden dataset",
+      "rubric_weight": 3,
+      "worker_status": "Pass",
+      "independent_check_status": "Fail",
+      "discrepancy_type": "Wrong value",
+      "discrepancy_severity": "Major",
+      "human_gate_required": "Yes",
+      "notes": "The worker matched the total. The frozen ledger shows a debit and a credit with their signs reversed in the export. Compare signed amounts by entry ID.",
+      "verdict": "Fail: Discrepancy"
+    },
+    {
+      "data_label": "Example Data",
+      "check_name": "Subagent copy brief",
+      "check_type": "Scope",
+      "independent_method": "Second-model review",
+      "rubric_weight": 2,
+      "worker_status": "Pass",
+      "independent_check_status": "Pass",
+      "discrepancy_type": "None",
+      "discrepancy_severity": "None",
+      "human_gate_required": "Yes",
+      "notes": "The reviewer traced the audience, action and claims to the source brief. The editor must approve the wording before publication.",
+      "verdict": "Hold: Human Gate"
+    },
+    {
+      "data_label": "Example Data",
+      "check_name": "Field mapping",
+      "check_type": "Schema",
+      "independent_method": "Golden dataset",
+      "rubric_weight": 1,
+      "worker_status": "Fail",
+      "independent_check_status": "Fail",
+      "discrepancy_type": "Format or schema mismatch",
+      "discrepancy_severity": "Minor",
+      "human_gate_required": "No",
+      "notes": "Both checks found Owner_ID where the schema requires owner_id. The reader ignores case, but the exact header check fails. Correct the casing and rerun.",
+      "verdict": "Fail: Rework"
+    },
+    {
+      "data_label": "Example Data",
+      "check_name": "Browser handoff",
+      "check_type": "Delivery",
+      "independent_method": "Golden dataset",
+      "rubric_weight": 2,
+      "worker_status": "Pass",
+      "independent_check_status": "Untested",
+      "discrepancy_type": "None",
+      "discrepancy_severity": "None",
+      "human_gate_required": "No",
+      "notes": "The worker saw a download confirmation. The ops owner still needs to open the destination file as the recipient and compare it with the frozen export.",
+      "verdict": "Untested: Pilot"
+    },
+    {
+      "data_label": "Example Data",
+      "check_name": "Multi-source citations",
+      "check_type": "Attribution",
+      "independent_method": "Second-model review",
+      "rubric_weight": 3,
+      "worker_status": "Pass",
+      "independent_check_status": "Pass",
+      "discrepancy_type": "None",
+      "discrepancy_severity": "None",
+      "human_gate_required": "No",
+      "notes": "The reviewer matched the date to the release notes and the eligibility restriction to the policy text. The summary preserves both qualifications.",
+      "verdict": "Pass"
+    }
+  ]
+}
